@@ -8,408 +8,312 @@
 
 <style>
 :root {
-    --fondo: #080d18;
-    --panel: #111a2b;
-    --panel2: #17243a;
-    --borde: #263650;
-    --texto: #edf3ff;
-    --secundario: #91a2bd;
-    --azul: #4c91ff;
-    --azul-claro: #82b4ff;
-    --verde: #50d6a0;
-    --rojo: #ff7777;
+    --fondo:#080d18;
+    --panel:#111a2b;
+    --panel2:#17243a;
+    --borde:#263650;
+    --texto:#edf3ff;
+    --secundario:#91a2bd;
+    --azul:#4c91ff;
+    --verde:#50d6a0;
 }
 
-* {
-    box-sizing: border-box;
-}
+* { box-sizing:border-box; }
 
 body {
-    margin: 0;
-    background: var(--fondo);
-    color: var(--texto);
-    font-family: Arial, sans-serif;
-    min-height: 100vh;
+    margin:0;
+    background:var(--fondo);
+    color:var(--texto);
+    font-family:Arial,sans-serif;
 }
 
-button, input, textarea {
-    font: inherit;
-}
+button,input,textarea { font:inherit; }
+button { cursor:pointer; }
 
-button {
-    cursor: pointer;
-}
-
-.app {
-    display: flex;
-    min-height: 100vh;
-}
+.app { display:flex; min-height:100vh; }
 
 .sidebar {
-    width: 245px;
-    background: #0c1423;
-    border-right: 1px solid var(--borde);
-    padding: 25px 16px;
-    display: flex;
-    flex-direction: column;
-    gap: 25px;
+    width:245px;
+    background:#0c1423;
+    border-right:1px solid var(--borde);
+    padding:25px 16px;
+    display:flex;
+    flex-direction:column;
+    gap:25px;
 }
 
 .logo {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 5px;
+    display:flex;
+    align-items:center;
+    gap:12px;
 }
 
 .logo-icon {
-    width: 44px;
-    height: 44px;
-    border-radius: 14px;
-    background: linear-gradient(135deg, #2869d9, #112b59);
-    display: grid;
-    place-items: center;
-    font-size: 23px;
+    width:44px;
+    height:44px;
+    border-radius:14px;
+    background:linear-gradient(135deg,#2869d9,#112b59);
+    display:grid;
+    place-items:center;
+    font-size:23px;
 }
 
 .logo h1 {
-    margin: 0;
-    letter-spacing: 3px;
-    font-size: 23px;
+    margin:0;
+    letter-spacing:3px;
+    font-size:23px;
 }
 
 .logo small {
-    color: var(--secundario);
-    font-size: 11px;
+    color:var(--secundario);
+    font-size:11px;
 }
 
-.menu {
-    display: grid;
-    gap: 8px;
-}
+.menu { display:grid; gap:8px; }
 
 .menu button {
-    background: transparent;
-    border: 0;
-    color: var(--secundario);
-    padding: 13px;
-    text-align: left;
-    border-radius: 10px;
+    background:transparent;
+    border:0;
+    color:var(--secundario);
+    padding:13px;
+    text-align:left;
+    border-radius:10px;
 }
 
 .menu button:hover,
 .menu button.active {
-    background: #1a2b46;
-    color: white;
+    background:#1a2b46;
+    color:white;
 }
 
 .sidebar-status {
-    margin-top: auto;
-    background: var(--panel);
-    border: 1px solid var(--borde);
-    padding: 14px;
-    border-radius: 12px;
-    font-size: 12px;
-    color: var(--secundario);
+    margin-top:auto;
+    background:var(--panel);
+    border:1px solid var(--borde);
+    padding:14px;
+    border-radius:12px;
+    font-size:12px;
+    color:var(--secundario);
 }
 
 .status-dot {
-    display: inline-block;
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--verde);
-    margin-right: 7px;
+    display:inline-block;
+    width:8px;
+    height:8px;
+    border-radius:50%;
+    background:var(--verde);
+    margin-right:7px;
 }
 
 .main {
-    flex: 1;
-    min-width: 0;
-    padding: 30px;
+    flex:1;
+    min-width:0;
+    padding:30px;
 }
 
 .topbar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 30px;
-    gap: 12px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:30px;
+    gap:12px;
 }
 
-.topbar h2 {
-    margin: 0;
-    font-size: 23px;
-}
-
-.topbar p {
-    color: var(--secundario);
-    margin: 6px 0 0;
-    font-size: 13px;
-}
+.topbar h2 { margin:0; font-size:23px; }
+.topbar p { color:var(--secundario); margin:6px 0 0; font-size:13px; }
 
 .status-label {
-    color: var(--verde);
-    background: #12352d;
-    border: 1px solid #225b49;
-    border-radius: 20px;
-    padding: 9px 13px;
-    font-size: 12px;
+    color:var(--verde);
+    background:#12352d;
+    border:1px solid #225b49;
+    border-radius:20px;
+    padding:9px 13px;
+    font-size:12px;
 }
 
-.page {
-    display: none;
-    max-width: 1100px;
-}
-
-.page.active {
-    display: block;
-}
+.page { display:none; max-width:1100px; }
+.page.active { display:block; }
 
 .card {
-    background: var(--panel);
-    border: 1px solid var(--borde);
-    border-radius: 15px;
-    padding: 22px;
-    margin-bottom: 18px;
+    background:var(--panel);
+    border:1px solid var(--borde);
+    border-radius:15px;
+    padding:22px;
+    margin-bottom:18px;
 }
 
-.card h3 {
-    margin-top: 0;
-}
+.card h3 { margin-top:0; }
 
 .muted {
-    color: var(--secundario);
-    font-size: 13px;
-    line-height: 1.6;
+    color:var(--secundario);
+    font-size:13px;
+    line-height:1.6;
 }
 
 .hero {
-    text-align: center;
-    padding: 55px 20px;
+    text-align:center;
+    padding:55px 20px;
 }
 
-.hero-icon {
-    font-size: 55px;
-    margin-bottom: 15px;
-}
-
-.hero h2 {
-    font-size: 35px;
-    letter-spacing: 5px;
-    margin: 0;
-}
-
-.hero p {
-    color: var(--secundario);
-    line-height: 1.7;
-}
+.hero-icon { font-size:55px; margin-bottom:15px; }
+.hero h2 { font-size:35px; letter-spacing:5px; margin:0; }
+.hero p { color:var(--secundario); line-height:1.7; }
 
 .grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-    gap: 15px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+    gap:15px;
 }
 
 .stat {
-    background: var(--panel2);
-    border: 1px solid var(--borde);
-    border-radius: 12px;
-    padding: 18px;
+    background:var(--panel2);
+    border:1px solid var(--borde);
+    border-radius:12px;
+    padding:18px;
 }
 
 .stat strong {
-    display: block;
-    font-size: 23px;
-    margin-bottom: 8px;
+    display:block;
+    font-size:23px;
+    margin-bottom:8px;
 }
 
-.stat span {
-    font-size: 12px;
-    color: var(--secundario);
-}
+.stat span { font-size:12px; color:var(--secundario); }
 
 .field {
-    width: 100%;
-    padding: 12px;
-    background: #0b1424;
-    border: 1px solid var(--borde);
-    border-radius: 9px;
-    color: white;
-    margin: 7px 0 13px;
-    outline: none;
+    width:100%;
+    padding:12px;
+    background:#0b1424;
+    border:1px solid var(--borde);
+    border-radius:9px;
+    color:white;
+    margin:7px 0 13px;
+    outline:none;
 }
 
-.field:focus {
-    border-color: var(--azul);
-}
+.field:focus { border-color:var(--azul); }
 
-textarea.field {
-    min-height: 95px;
-    resize: vertical;
-}
+textarea.field { min-height:95px; resize:vertical; }
 
 .primary {
-    background: var(--azul);
-    color: white;
-    border: 0;
-    border-radius: 9px;
-    padding: 12px 17px;
+    background:var(--azul);
+    color:white;
+    border:0;
+    border-radius:9px;
+    padding:12px 17px;
 }
 
 .secondary {
-    background: var(--panel2);
-    color: white;
-    border: 1px solid var(--borde);
-    border-radius: 9px;
-    padding: 10px 14px;
+    background:var(--panel2);
+    color:white;
+    border:1px solid var(--borde);
+    border-radius:9px;
+    padding:10px 14px;
 }
 
 .danger {
-    background: #421e29;
-    color: #ffaaaa;
-    border: 1px solid #743448;
-    border-radius: 8px;
-    padding: 8px 11px;
+    background:#421e29;
+    color:#ffaaaa;
+    border:1px solid #743448;
+    border-radius:8px;
+    padding:8px 11px;
 }
 
 .item {
-    background: #0c1627;
-    border: 1px solid var(--borde);
-    padding: 14px;
-    border-radius: 10px;
-    margin-top: 10px;
+    background:#0c1627;
+    border:1px solid var(--borde);
+    padding:14px;
+    border-radius:10px;
+    margin-top:10px;
 }
 
-.item p {
-    line-height: 1.5;
-    overflow-wrap: anywhere;
-}
-
-.item small {
-    color: var(--secundario);
-}
-
-.item button {
-    margin-top: 10px;
-}
+.item p { line-height:1.5; overflow-wrap:anywhere; }
+.item small { color:var(--secundario); }
+.item button { margin-top:10px; }
 
 .chat-box {
-    display: flex;
-    flex-direction: column;
-    height: 530px;
+    display:flex;
+    flex-direction:column;
+    height:530px;
 }
 
 .messages {
-    flex: 1;
-    overflow-y: auto;
-    padding: 12px 0;
+    flex:1;
+    overflow-y:auto;
+    padding:12px 0;
 }
 
 .message {
-    max-width: 85%;
-    padding: 13px 15px;
-    border-radius: 12px;
-    margin-bottom: 12px;
-    line-height: 1.5;
-    overflow-wrap: anywhere;
+    max-width:85%;
+    padding:13px 15px;
+    border-radius:12px;
+    margin-bottom:12px;
+    line-height:1.5;
+    overflow-wrap:anywhere;
+    white-space:pre-wrap;
 }
 
 .message.nova {
-    background: #172943;
-    border: 1px solid #2a4264;
+    background:#172943;
+    border:1px solid #2a4264;
 }
 
 .message.user {
-    background: #245cba;
-    margin-left: auto;
+    background:#245cba;
+    margin-left:auto;
 }
 
-.chat-form {
-    display: flex;
-    gap: 10px;
-}
-
-.chat-form .field {
-    margin: 0;
-}
-
-.chat-form button {
-    white-space: nowrap;
-}
+.chat-form { display:flex; gap:10px; }
+.chat-form .field { margin:0; }
+.chat-form button { white-space:nowrap; }
 
 .tag {
-    display: inline-block;
-    padding: 5px 9px;
-    border-radius: 15px;
-    background: #1a3152;
-    color: var(--azul-claro);
-    font-size: 11px;
-    margin: 3px;
+    display:inline-block;
+    padding:5px 9px;
+    border-radius:15px;
+    background:#1a3152;
+    color:#82b4ff;
+    font-size:11px;
+    margin:3px;
 }
 
 .list-empty {
-    color: var(--secundario);
-    padding: 15px 0;
-    font-size: 13px;
+    color:var(--secundario);
+    padding:15px 0;
+    font-size:13px;
 }
 
-@media(max-width: 750px) {
-    .app {
-        flex-direction: column;
-    }
-
+@media(max-width:750px) {
+    .app { flex-direction:column; }
     .sidebar {
-        width: 100%;
-        padding: 12px;
-        border-right: 0;
-        border-bottom: 1px solid var(--borde);
+        width:100%;
+        padding:12px;
+        border-right:0;
+        border-bottom:1px solid var(--borde);
     }
-
-    .logo {
-        padding: 5px;
-    }
-
     .menu {
-        display: flex;
-        overflow-x: auto;
-        gap: 5px;
+        display:flex;
+        overflow-x:auto;
+        gap:5px;
     }
-
     .menu button {
-        white-space: nowrap;
-        padding: 10px;
-        font-size: 12px;
+        white-space:nowrap;
+        padding:10px;
+        font-size:12px;
     }
-
-    .sidebar-status {
-        display: none;
-    }
-
-    .main {
-        padding: 18px 13px;
-    }
-
-    .topbar h2 {
-        font-size: 19px;
-    }
-
-    .hero h2 {
-        font-size: 28px;
-    }
-
-    .chat-box {
-        height: 65vh;
-    }
+    .sidebar-status { display:none; }
+    .main { padding:18px 13px; }
+    .topbar h2 { font-size:19px; }
+    .hero h2 { font-size:28px; }
+    .chat-box { height:65vh; }
 }
 </style>
 </head>
 
 <body>
-
 <div class="app">
 
 <aside class="sidebar">
-
     <div class="logo">
         <div class="logo-icon">✧</div>
         <div>
@@ -431,220 +335,186 @@ textarea.field {
         Servidor conectado
         <p>Modelo de IA: pendiente</p>
     </div>
-
 </aside>
 
 <main class="main">
 
-    <header class="topbar">
-        <div>
-            <h2 id="page-title">Inicio</h2>
-            <p>Tu proyecto de inteligencia artificial</p>
+<header class="topbar">
+    <div>
+        <h2 id="page-title">Inicio</h2>
+        <p>Tu proyecto de inteligencia artificial</p>
+    </div>
+    <div class="status-label">● NOVA ACTIVA</div>
+</header>
+
+<section class="page active" id="inicio">
+
+    <div class="card hero">
+        <div class="hero-icon">✧</div>
+        <h2>NOVA</h2>
+        <p>
+            Una inteligencia artificial diseñada para aprender,
+            evolucionar y desarrollar una identidad propia.
+        </p>
+        <span class="tag">Creatividad</span>
+        <span class="tag">Memoria</span>
+        <span class="tag">Evolución</span>
+    </div>
+
+    <div class="grid">
+        <div class="stat">
+            <strong id="total-recuerdos">0</strong>
+            <span>Recuerdos almacenados</span>
         </div>
-        <div class="status-label">● NOVA ACTIVA</div>
-    </header>
-
-    <!-- INICIO -->
-
-    <section class="page active" id="inicio">
-
-        <div class="card hero">
-            <div class="hero-icon">✧</div>
-            <h2>NOVA</h2>
-            <p>
-                Una inteligencia artificial diseñada para aprender,
-                evolucionar y desarrollar una identidad propia.
-            </p>
-            <span class="tag">Creatividad</span>
-            <span class="tag">Memoria</span>
-            <span class="tag">Evolución</span>
+        <div class="stat">
+            <strong id="total-conocimientos">0</strong>
+            <span>Conocimientos almacenados</span>
         </div>
+        <div class="stat">
+            <strong id="total-evoluciones">0</strong>
+            <span>Cambios de personalidad</span>
+        </div>
+        <div class="stat">
+            <strong>ONLINE</strong>
+            <span>Servidor publicado</span>
+        </div>
+    </div>
 
-        <div class="grid">
+    <div class="card">
+        <h3>Estado de NOVA</h3>
+        <p class="muted">
+            El servidor está publicado y los módulos de memoria,
+            conocimientos, personalidad y cerebro están preparados.
+            El modelo de inteligencia artificial todavía no está conectado.
+        </p>
+    </div>
+</section>
 
-            <div class="stat">
-                <strong id="total-recuerdos">0</strong>
-                <span>Recuerdos almacenados</span>
+<section class="page" id="chat">
+    <div class="card chat-box">
+        <h3>Conversación con NOVA</h3>
+
+        <div class="messages" id="messages">
+            <div class="message nova">
+                Hola. Soy NOVA. Mi interfaz está preparada,
+                pero todavía necesito conectar un modelo de IA
+                para mantener conversaciones inteligentes.
             </div>
-
-            <div class="stat">
-                <strong id="total-conocimientos">0</strong>
-                <span>Conocimientos almacenados</span>
-            </div>
-
-            <div class="stat">
-                <strong id="total-evoluciones">0</strong>
-                <span>Cambios de personalidad</span>
-            </div>
-
-            <div class="stat">
-                <strong>OFFLINE / ONLINE</strong>
-                <span>Arquitectura prevista</span>
-            </div>
-
         </div>
 
-        <div class="card">
-            <h3>Estado de NOVA</h3>
-            <p class="muted">
-                El servidor está publicado y los módulos de memoria,
-                conocimientos y personalidad están preparados.
-                El modelo de inteligencia artificial todavía no está conectado.
-            </p>
-        </div>
+        <form class="chat-form" id="chat-form">
+            <input class="field" id="chat-input"
+                placeholder="Escribe un mensaje..."
+                autocomplete="off" required>
+            <button class="primary" type="submit">Enviar</button>
+        </form>
+    </div>
+</section>
 
-    </section>
+<section class="page" id="memoria">
+    <div class="card">
+        <h3>Memoria episódica</h3>
+        <p class="muted">
+            Recuerdos y experiencias almacenados en este navegador.
+        </p>
 
-    <!-- CONVERSACIÓN -->
+        <input class="field" id="recuerdo-texto"
+            placeholder="Escribe un recuerdo">
 
-    <section class="page" id="chat">
+        <input class="field" id="recuerdo-categoria"
+            placeholder="Categoría">
 
-        <div class="card chat-box">
+        <button class="primary" id="guardar-recuerdo">
+            Guardar recuerdo
+        </button>
+    </div>
 
-            <h3>Conversación con NOVA</h3>
+    <div class="card">
+        <h3>Buscar recuerdos</h3>
+        <input class="field" id="buscar-recuerdo" placeholder="Buscar...">
+        <div id="lista-recuerdos"></div>
+    </div>
+</section>
 
-            <div class="messages" id="messages">
-                <div class="message nova">
-                    Hola. Soy NOVA. Mi interfaz está preparada,
-                    pero todavía necesito conectar un modelo de IA
-                    para mantener conversaciones inteligentes.
-                </div>
-            </div>
+<section class="page" id="conocimientos">
+    <div class="card">
+        <h3>Base de conocimientos</h3>
+        <p class="muted">
+            Información que NOVA puede almacenar y consultar.
+        </p>
 
-            <form class="chat-form" id="chat-form">
-                <input
-                    class="field"
-                    id="chat-input"
-                    placeholder="Escribe un mensaje..."
-                    autocomplete="off"
-                    required
-                >
-                <button class="primary" type="submit">Enviar</button>
-            </form>
+        <input class="field" id="conocimiento-tema" placeholder="Tema">
 
-        </div>
+        <textarea class="field" id="conocimiento-texto"
+            placeholder="Escribe el conocimiento"></textarea>
 
-    </section>
+        <input class="field" id="conocimiento-fuente"
+            placeholder="Fuente">
 
-    <!-- MEMORIA -->
+        <button class="primary" id="guardar-conocimiento">
+            Guardar conocimiento
+        </button>
+    </div>
 
-    <section class="page" id="memoria">
+    <div class="card">
+        <h3>Buscar conocimientos</h3>
+        <input class="field" id="buscar-conocimiento" placeholder="Buscar...">
+        <div id="lista-conocimientos"></div>
+    </div>
+</section>
 
-        <div class="card">
-            <h3>Memoria episódica</h3>
-            <p class="muted">
-                Recuerdos y experiencias almacenados por NOVA en este navegador.
-            </p>
+<section class="page" id="personalidad">
+    <div class="card">
+        <h3>Identidad de NOVA</h3>
+        <p class="muted">
+            Personalidad inicial y valores fundamentales.
+        </p>
+        <div id="identidad"></div>
+    </div>
 
-            <input class="field" id="recuerdo-texto"
-                placeholder="Escribe un recuerdo">
+    <div class="card">
+        <h3>Evolución de personalidad</h3>
+        <p class="muted">
+            Registra cambios en las preferencias y el estilo
+            de comunicación de NOVA.
+        </p>
 
-            <input class="field" id="recuerdo-categoria"
-                placeholder="Categoría">
+        <input class="field" id="cambio-personalidad"
+            placeholder="¿Qué aspecto debería cambiar?">
 
-            <button class="primary" id="guardar-recuerdo">
-                Guardar recuerdo
-            </button>
-        </div>
+        <input class="field" id="motivo-personalidad"
+            placeholder="Motivo del cambio">
 
-        <div class="card">
-            <h3>Buscar recuerdos</h3>
-            <input class="field" id="buscar-recuerdo"
-                placeholder="Buscar...">
-            <div id="lista-recuerdos"></div>
-        </div>
+        <button class="primary" id="guardar-evolucion">
+            Registrar evolución
+        </button>
+    </div>
 
-    </section>
-
-    <!-- CONOCIMIENTOS -->
-
-    <section class="page" id="conocimientos">
-
-        <div class="card">
-            <h3>Base de conocimientos</h3>
-            <p class="muted">
-                Información que NOVA puede almacenar y consultar.
-            </p>
-
-            <input class="field" id="conocimiento-tema"
-                placeholder="Tema">
-
-            <textarea class="field" id="conocimiento-texto"
-                placeholder="Escribe el conocimiento"></textarea>
-
-            <input class="field" id="conocimiento-fuente"
-                placeholder="Fuente">
-
-            <button class="primary" id="guardar-conocimiento">
-                Guardar conocimiento
-            </button>
-        </div>
-
-        <div class="card">
-            <h3>Buscar conocimientos</h3>
-            <input class="field" id="buscar-conocimiento"
-                placeholder="Buscar...">
-            <div id="lista-conocimientos"></div>
-        </div>
-
-    </section>
-
-    <!-- PERSONALIDAD -->
-
-    <section class="page" id="personalidad">
-
-        <div class="card">
-            <h3>Identidad de NOVA</h3>
-            <p class="muted">
-                Esta es la personalidad inicial que hemos diseñado.
-            </p>
-
-            <div id="identidad"></div>
-        </div>
-
-        <div class="card">
-            <h3>Evolución de personalidad</h3>
-
-            <p class="muted">
-                Registra cambios en las preferencias y el estilo
-                de comunicación de NOVA.
-            </p>
-
-            <input class="field" id="cambio-personalidad"
-                placeholder="¿Qué aspecto debería cambiar?">
-
-            <input class="field" id="motivo-personalidad"
-                placeholder="Motivo del cambio">
-
-            <button class="primary" id="guardar-evolucion">
-                Registrar evolución
-            </button>
-        </div>
-
-        <div class="card">
-            <h3>Historial de evolución</h3>
-            <div id="lista-evolucion"></div>
-        </div>
-
-    </section>
+    <div class="card">
+        <h3>Historial de evolución</h3>
+        <div id="lista-evolucion"></div>
+    </div>
+</section>
 
 </main>
 </div>
 
+<!-- CARGA DE LOS MÓDULOS DE NOVA -->
 <script src="memoria.js"></script>
 <script src="conocimientos.js"></script>
 <script src="personalidad.js"></script>
+<script src="cerebro.js"></script>
 
 <script>
 
 // NAVEGACIÓN
 
 const titulos = {
-    inicio: "Inicio",
-    chat: "Conversación",
-    memoria: "Memoria",
-    conocimientos: "Conocimientos",
-    personalidad: "Personalidad"
+    inicio:"Inicio",
+    chat:"Conversación",
+    memoria:"Memoria",
+    conocimientos:"Conocimientos",
+    personalidad:"Personalidad"
 };
 
 document.querySelectorAll("[data-page]").forEach(boton => {
@@ -661,7 +531,6 @@ document.querySelectorAll("[data-page]").forEach(boton => {
 
         document.getElementById(pagina).classList.add("active");
         boton.classList.add("active");
-
         document.getElementById("page-title").textContent =
             titulos[pagina];
 
@@ -673,11 +542,11 @@ document.querySelectorAll("[data-page]").forEach(boton => {
 
 function escaparHTML(texto) {
     return String(texto).replace(/[&<>"']/g, caracter => ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#039;"
+        "&":"&amp;",
+        "<":"&lt;",
+        ">":"&gt;",
+        '"':"&quot;",
+        "'":"&#039;"
     })[caracter]);
 }
 
@@ -699,7 +568,8 @@ function pintarRecuerdos() {
     const lista = document.getElementById("lista-recuerdos");
 
     if (!recuerdos.length) {
-        lista.innerHTML = '<div class="list-empty">No hay recuerdos.</div>';
+        lista.innerHTML =
+            '<div class="list-empty">No hay recuerdos.</div>';
         return;
     }
 
@@ -721,14 +591,16 @@ function pintarRecuerdos() {
 
 document.getElementById("guardar-recuerdo")
 .addEventListener("click", () => {
-    const texto = document.getElementById("recuerdo-texto").value.trim();
+    const texto = document.getElementById("recuerdo-texto")
+        .value.trim();
+
     const categoria =
         document.getElementById("recuerdo-categoria").value.trim()
         || "Conversación";
 
     if (!texto) return;
 
-    guardarRecuerdo(texto, categoria);
+    guardarRecuerdo(texto,categoria);
 
     document.getElementById("recuerdo-texto").value = "";
     pintarRecuerdos();
@@ -736,10 +608,10 @@ document.getElementById("guardar-recuerdo")
 });
 
 document.getElementById("buscar-recuerdo")
-.addEventListener("input", pintarRecuerdos);
+.addEventListener("input",pintarRecuerdos);
 
 document.getElementById("lista-recuerdos")
-.addEventListener("click", event => {
+.addEventListener("click",event => {
     const boton = event.target.closest("[data-delete-memory]");
     if (!boton) return;
 
@@ -782,7 +654,7 @@ function pintarConocimientos() {
 }
 
 document.getElementById("guardar-conocimiento")
-.addEventListener("click", () => {
+.addEventListener("click",() => {
     const tema = document.getElementById("conocimiento-tema")
         .value.trim();
 
@@ -794,7 +666,7 @@ document.getElementById("guardar-conocimiento")
 
     if (!tema || !texto) return;
 
-    guardarConocimiento(tema, texto, fuente);
+    guardarConocimiento(tema,texto,fuente);
 
     document.getElementById("conocimiento-tema").value = "";
     document.getElementById("conocimiento-texto").value = "";
@@ -805,10 +677,10 @@ document.getElementById("guardar-conocimiento")
 });
 
 document.getElementById("buscar-conocimiento")
-.addEventListener("input", pintarConocimientos);
+.addEventListener("input",pintarConocimientos);
 
 document.getElementById("lista-conocimientos")
-.addEventListener("click", event => {
+.addEventListener("click",event => {
     const boton = event.target.closest("[data-delete-knowledge]");
     if (!boton) return;
 
@@ -821,7 +693,6 @@ document.getElementById("lista-conocimientos")
 
 function pintarPersonalidad() {
     const personalidad = obtenerPersonalidad();
-
     const identidad = document.getElementById("identidad");
 
     identidad.innerHTML = `
@@ -868,7 +739,7 @@ function pintarPersonalidad() {
 }
 
 document.getElementById("guardar-evolucion")
-.addEventListener("click", () => {
+.addEventListener("click",() => {
     const cambio = document.getElementById("cambio-personalidad")
         .value.trim();
 
@@ -877,7 +748,7 @@ document.getElementById("guardar-evolucion")
 
     if (!cambio) return;
 
-    evolucionarPersonalidad(cambio, motivo);
+    evolucionarPersonalidad(cambio,motivo);
 
     document.getElementById("cambio-personalidad").value = "";
     document.getElementById("motivo-personalidad").value = "";
@@ -886,9 +757,9 @@ document.getElementById("guardar-evolucion")
     actualizarTodo();
 });
 
-// CONVERSACIÓN
+// CONVERSACIÓN Y CONTEXTO
 
-function agregarMensaje(texto, tipo) {
+function agregarMensaje(texto,tipo) {
     const mensajes = document.getElementById("messages");
     const mensaje = document.createElement("div");
 
@@ -900,7 +771,7 @@ function agregarMensaje(texto, tipo) {
 }
 
 document.getElementById("chat-form")
-.addEventListener("submit", async event => {
+.addEventListener("submit",async event => {
     event.preventDefault();
 
     const entrada = document.getElementById("chat-input");
@@ -908,36 +779,47 @@ document.getElementById("chat-form")
 
     if (!texto) return;
 
-    agregarMensaje(texto, "user");
-    guardarRecuerdo(texto, "Conversación");
+    agregarMensaje(texto,"user");
+    guardarRecuerdo(texto,"Conversación");
 
     entrada.value = "";
 
+    // NOVA reúne recuerdos y conocimientos relacionados.
+    // El servidor actual todavía no utiliza este contexto.
+    const contexto = NOVA_CEREBRO.construirContexto(texto);
+
+    console.log("Contexto preparado por NOVA:",contexto);
+
     try {
-        const respuesta = await fetch("/api/chat", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
+        const respuesta = await fetch("/api/chat",{
+            method:"POST",
+            headers:{
+                "Content-Type":"application/json"
             },
-            body: JSON.stringify({ mensaje: texto })
+            body:JSON.stringify({
+                mensaje:texto,
+                contexto:contexto
+            })
         });
 
         const datos = await respuesta.json();
 
         if (!respuesta.ok) {
             agregarMensaje(
-                datos.error || "El cerebro de NOVA todavía no está conectado.",
+                datos.error ||
+                "El cerebro de NOVA todavía no está conectado.",
                 "nova"
             );
             return;
         }
 
         agregarMensaje(
-            datos.respuesta || "No he podido generar una respuesta.",
+            datos.respuesta ||
+            "No he podido generar una respuesta.",
             "nova"
         );
 
-    } catch (error) {
+    } catch(error) {
         agregarMensaje(
             "No puedo contactar con el servidor de NOVA.",
             "nova"
@@ -962,7 +844,7 @@ function actualizarTodo() {
 
     document.getElementById("total-evoluciones").textContent =
         personalidad.evolucion.length;
-    
+
     pintarRecuerdos();
     pintarConocimientos();
     pintarPersonalidad();
