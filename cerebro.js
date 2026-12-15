@@ -1,22 +1,44 @@
 
 const NOVA_CEREBRO = {
-    version: "1.0.0",
+    version: "2.0.0",
     nombre: "NOVA",
 
     analizarMensaje(mensaje) {
         const texto = mensaje.toLowerCase().trim();
 
+        const palabras = texto
+            .replace(/[¿?¡!,.;:]/g, "")
+            .split(/\s+/)
+            .filter(Boolean);
+
+        let intencion = "conversacion";
+
+        if (/^(hola|buenas|hey|buenos dias|buenas tardes|buenas noches)\b/.test(texto)) {
+            intencion = "saludo";
+        } else if (/\b(quien|que|como|cuando|donde|por que|cuanto)\b/.test(texto)) {
+            intencion = "pregunta";
+        } else if (/\b(ayuda|ayudame|necesito|puedes|podrias)\b/.test(texto)) {
+            intencion = "solicitud";
+        } else if (/\b(recuerdas|recuerdo|memoria|antes)\b/.test(texto)) {
+            intencion = "memoria";
+        } else if (/\b(conocimiento|aprende|estudiar|explicame)\b/.test(texto)) {
+            intencion = "aprendizaje";
+        }
+
         return {
             original: mensaje,
-            palabras: texto.split(/\s+/).filter(Boolean),
+            texto,
+            palabras,
             longitud: texto.length,
             pregunta: texto.includes("?"),
+            intencion,
             fecha: new Date().toISOString()
         };
     },
 
     buscarContexto(mensaje) {
         const analisis = this.analizarMensaje(mensaje);
+
         const palabras = analisis.palabras.filter(
             palabra => palabra.length > 3
         );
@@ -24,18 +46,23 @@ const NOVA_CEREBRO = {
         const recuerdos = obtenerRecuerdos();
         const conocimientos = obtenerConocimientos();
 
-        const recuerdosRelacionados = recuerdos.filter(item =>
-            palabras.some(palabra =>
-                item.recuerdo.toLowerCase().includes(palabra)
-            )
-        );
+        const recuerdosRelacionados = recuerdos.filter(item => {
+            const contenido = item.recuerdo.toLowerCase();
 
-        const conocimientosRelacionados = conocimientos.filter(item =>
-            palabras.some(palabra =>
-                item.tema.toLowerCase().includes(palabra) ||
-                item.conocimiento.toLowerCase().includes(palabra)
-            )
-        );
+            return palabras.some(palabra =>
+                contenido.includes(palabra)
+            );
+        });
+
+        const conocimientosRelacionados = conocimientos.filter(item => {
+            const contenido = (
+                item.tema + " " + item.conocimiento
+            ).toLowerCase();
+
+            return palabras.some(palabra =>
+                contenido.includes(palabra)
+            );
+        });
 
         return {
             analisis,
@@ -54,8 +81,10 @@ const NOVA_CEREBRO = {
 
         return {
             nombre: this.nombre,
-            mensaje: mensaje,
-            personalidad: personalidad,
+            version: this.version,
+            mensaje,
+            intencion: contexto.analisis.intencion,
+            personalidad,
             recuerdos: contexto.recuerdos,
             conocimientos: contexto.conocimientos,
             analisis: contexto.analisis
@@ -63,7 +92,6 @@ const NOVA_CEREBRO = {
     }
 };
 
-// Consultar el estado del cerebro
 function consultarCerebro() {
     return {
         nombre: NOVA_CEREBRO.nombre,
@@ -71,6 +99,7 @@ function consultarCerebro() {
         estado: "preparado",
         funciones: [
             "Análisis de mensajes",
+            "Reconocimiento de intenciones",
             "Búsqueda de recuerdos",
             "Consulta de conocimientos",
             "Consulta de personalidad",
