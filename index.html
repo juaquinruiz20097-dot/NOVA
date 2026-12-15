@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NOVA — Inteligencia artificial</title>
+<style>
+:root{--bg:#090d16;--panel:#111827;--panel2:#151f30;--line:#263449;--text:#edf4ff;--muted:#91a1b8;--blue:#58a6ff;--cyan:#68e0e8}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 50% -20%,#19365a 0,transparent 42%),var(--bg);color:var(--text);font-family:Inter,Segoe UI,Arial,sans-serif;min-height:100vh}
+.app{display:grid;grid-template-columns:260px 1fr;min-height:100vh}
+aside{background:rgba(12,18,30,.94);border-right:1px solid var(--line);padding:24px 16px;display:flex;flex-direction:column;gap:24px}
+.brand{display:flex;align-items:center;gap:12px;padding:4px 8px}
+.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#3988ff,#63e0e8);display:grid;place-items:center;color:#06111e;font-weight:900;font-size:22px;box-shadow:0 0 28px #3988ff55}
+.brand h1{font-size:20px;letter-spacing:3px;margin:0}.brand small{color:var(--muted);font-size:11px;letter-spacing:1px}
+.new{background:#172a43;border:1px solid #2e527b;color:#dcecff;padding:12px;border-radius:12px;text-align:left;font-size:14px;cursor:pointer}
+.navtitle{font-size:10px;color:#71839c;letter-spacing:1.6px;padding:0 9px;margin-bottom:-14px}
+.navitem{padding:11px 10px;color:#bdcbe0;border-radius:10px;font-size:13px}
+.navitem.active{background:#17283f;color:white}
+.sidefoot{margin-top:auto;border-top:1px solid var(--line);padding:16px 8px;color:var(--muted);font-size:12px;line-height:1.6}
+main{display:flex;flex-direction:column;min-width:0;min-height:100vh}
+.top{height:70px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 30px;background:#0b1220aa}
+.status{font-size:12px;color:#9eb0c8}.dot{display:inline-block;width:7px;height:7px;background:#e6b95d;border-radius:50%;margin-right:8px}
+.topright{font-size:12px;color:var(--muted);border:1px solid var(--line);padding:8px 11px;border-radius:20px}
+.content{width:min(850px,100%);margin:0 auto;padding:36px 26px;display:flex;flex-direction:column;flex:1}
+.hero{text-align:center;margin:26px 0 34px}
+.orb{width:76px;height:76px;border-radius:26px;margin:0 auto 18px;background:radial-gradient(circle at 35% 30%,#b4faff,#3d9dff 48%,#173b78 80%);box-shadow:0 0 55px #318fff55;display:grid;place-items:center;color:#071526;font-size:35px;font-weight:900}
+.hero h2{font-size:30px;letter-spacing:2px;margin:0 0 10px}.hero p{color:var(--muted);font-size:14px;margin:0}
+.notice{background:#182337;border:1px solid #30445f;border-radius:12px;padding:12px 14px;color:#bdcbe0;font-size:12px;line-height:1.5;margin:0 auto 22px;max-width:680px}
+.chat{display:flex;flex-direction:column;gap:14px;flex:1}
+.msg{max-width:82%;padding:14px 16px;border-radius:16px;font-size:14px;line-height:1.6;white-space:pre-wrap}
+.msg.nova{background:#121e30;border:1px solid #263c58;align-self:flex-start;border-top-left-radius:5px}
+.msg.user{background:#1d4775;border:1px solid #32689e;align-self:flex-end;border-top-right-radius:5px}
+.sender{font-size:10px;letter-spacing:1px;color:#8fbfff;margin-bottom:5px}
+.composer{position:sticky;bottom:0;background:linear-gradient(transparent,var(--bg) 18%);padding:20px 0 8px}
+.inputbox{display:flex;gap:10px;background:#111b2a;border:1px solid #30445f;border-radius:16px;padding:9px;box-shadow:0 12px 40px #0005}
+textarea{flex:1;resize:none;min-height:42px;max-height:120px;background:transparent;border:0;outline:0;color:var(--text);font:14px/1.5 inherit;padding:10px}
+textarea::placeholder{color:#71839c}
+.send{width:44px;border:0;border-radius:12px;background:linear-gradient(135deg,#3988ff,#62dce7);color:#071526;font-size:20px;cursor:pointer}
+.hint{text-align:center;color:#71839c;font-size:10px;margin-top:9px}
+@media(max-width:700px){.app{grid-template-columns:1fr}aside{display:none}.top{padding:0 16px}.content{padding:22px 15px}.hero{margin:20px 0 24px}.hero h2{font-size:25px}.msg{max-width:94%}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside>
+  <div class="brand"><div class="logo">N</div><div><h1>NOVA</h1><small>INTELLIGENCE PROJECT</small></div></div>
+  <button class="new" id="newChat">＋ &nbsp; Nueva conversación</button>
+  <div class="navtitle">ESPACIO DE TRABAJO</div>
+  <div class="navitem active">◉ &nbsp; Conversación</div>
+  <div class="navitem">▤ &nbsp; Memoria <span style="color:#71839c">(próximamente)</span></div>
+  <div class="navitem">⌘ &nbsp; Conocimientos <span style="color:#71839c">(próximamente)</span></div>
+  <div class="sidefoot">NOVA · Primera versión<br>Interfaz de prueba<br><span style="color:#d9ad58">Modelo de IA aún no conectado</span></div>
+</aside>
+<main>
+  <div class="top"><div class="status"><span class="dot"></span>Prototipo · modo de prueba</div><div class="topright">NOVA v0.1</div></div>
+  <section class="content">
+    <div class="hero"><div class="orb">N</div><h2>Hola, soy NOVA.</h2><p>Un espacio para explorar ideas, crear y conversar.</p></div>
+    <div class="notice">Esta es la primera interfaz de NOVA. Los mensajes se muestran en esta pantalla, pero todavía no se envían a un modelo de inteligencia artificial.</div>
+    <div class="chat" id="chat">
+      <div class="msg nova"><div class="sender">NOVA</div>Estoy preparada para empezar a tomar forma. Cuando conectemos un modelo de IA, podré responder a tus preguntas y utilizar la memoria que estamos diseñando.</div>
+    </div>
+    <div class="composer"><div class="inputbox"><textarea id="message" rows="1" placeholder="Escribe un mensaje para NOVA..."></textarea><button class="send" id="send" aria-label="Enviar">➤</button></div><div class="hint">Prototipo local · No introduzcas información personal o confidencial.</div></div>
+  </section>
+</main>
+</div>
+<script>
+const chat=document.getElementById('chat'), input=document.getElementById('message');
+function addMessage(text,who){const el=document.createElement('div');el.className='msg '+who; if(who==='user'){el.textContent=text;}else{const s=document.createElement('div');s.className='sender';s.textContent='NOVA';el.appendChild(s);el.appendChild(document.createTextNode(text));}chat.appendChild(el);el.scrollIntoView({behavior:'smooth',block:'nearest'});}
+function send(){const value=input.value.trim();if(!value)return;addMessage(value,'user');input.value='';}
+document.getElementById('send').addEventListener('click',send);
+input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send();}});
+document.getElementById('newChat').addEventListener('click',()=>{chat.innerHTML='';addMessage('Nueva conversación iniciada. Recuerda: todavía soy un prototipo sin un modelo de IA conectado.','nova');});
+</script>
+</body>
+</html>
