@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -236,8 +235,8 @@ textarea.field { min-height:95px;resize:vertical; }
         <h3>Estado de ROX</h3>
         <p class="muted">
             El servidor está publicado. Los módulos de memoria,
-            conocimientos, aprendizaje, personalidad, cerebro
-            y relaciones están preparados.
+            conocimientos, aprendizaje, personalidad, cerebro,
+            relaciones y razonamiento están preparados.
             El procesamiento actual utiliza reglas y conocimientos almacenados;
             todavía no hay un modelo generativo conectado.
         </p>
@@ -439,6 +438,7 @@ textarea.field { min-height:95px;resize:vertical; }
 <script src="personalidad.js"></script>
 <script src="cerebro.js"></script>
 <script src="relaciones.js"></script>
+<script src="razonamiento.js"></script>
 
 <script>
 // NAVEGACIÓN
@@ -865,6 +865,32 @@ document.getElementById("chat-form")
     entrada.value = "";
 
     const contexto = ROX_CEREBRO.construirContexto(texto);
+
+    // MOTOR DE RAZONAMIENTO
+    const razonamiento = consultarRazonamiento(texto);
+
+    // INCORPORAR CONCLUSIONES AL CONTEXTO
+    if (razonamiento.conclusiones.length > 0) {
+        contexto.relaciones = razonamiento.conclusiones;
+
+        const conocimientosExtra = razonamiento.conclusiones
+            .flatMap(conclusion => conclusion.conocimientosRelacionados || []);
+
+        const clavesExistentes = new Set(
+            contexto.conocimientos.map(item =>
+                (item.tema + "|" + item.conocimiento).toLowerCase()
+            )
+        );
+
+        conocimientosExtra.forEach(item => {
+            const clave = (item.tema + "|" + item.conocimiento).toLowerCase();
+
+            if (!clavesExistentes.has(clave)) {
+                contexto.conocimientos.push(item);
+                clavesExistentes.add(clave);
+            }
+        });
+    }
 
     try {
         const respuesta = await fetch("/api/chat",{
