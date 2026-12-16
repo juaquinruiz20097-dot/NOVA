@@ -896,20 +896,11 @@ document.getElementById("chat-form")
     const inferencia = consultarInferencia(texto);
 
    
+  
     // INCORPORAR INFERENCIAS AL CONTEXTO
     if (inferencia.inferencias.length > 0) {
 
-        const nuevasRelaciones = inferencia.inferencias.flatMap(item =>
-            item.pasos.map(paso => ({
-                tema1: paso.tema1,
-                tema2: paso.tema2,
-                relacion: paso.relacion,
-                explicacion: "Paso de una cadena de inferencias."
-            }))
-        );
-
-        contexto.relaciones.push(...nuevasRelaciones);
-
+        // Incorporar conocimientos relacionados sin duplicarlos
         inferencia.conocimientosRelacionados.forEach(item => {
             const existe = contexto.conocimientos.some(conocimiento =>
                 conocimiento.tema === item.tema &&
@@ -921,9 +912,16 @@ document.getElementById("chat-form")
             }
         });
 
-        // AÑADIR LAS CONCLUSIONES GENERADAS
+        // Incorporar conclusiones inferidas sin duplicarlas
         inferencia.inferencias.forEach(item => {
-            if (item.conclusion) {
+            if (!item.conclusion) return;
+
+            const existe = contexto.conocimientos.some(conocimiento =>
+                conocimiento.tema === "Conclusión inferida por ROX" &&
+                conocimiento.conocimiento === item.conclusion
+            );
+
+            if (!existe) {
                 contexto.conocimientos.push({
                     tema: "Conclusión inferida por ROX",
                     conocimiento: item.conclusion,
@@ -931,7 +929,25 @@ document.getElementById("chat-form")
                 });
             }
         });
+
+        // Eliminar relaciones duplicadas
+        const relacionesUnicas = new Map();
+
+        contexto.relaciones.forEach(relacion => {
+            const clave = [
+                relacion.tema1,
+                relacion.relacion,
+                relacion.tema2
+            ].join("|").toLowerCase();
+
+            if (!relacionesUnicas.has(clave)) {
+                relacionesUnicas.set(clave, relacion);
+            }
+        });
+
+        contexto.relaciones = Array.from(relacionesUnicas.values());
     }
+
 
     try {
         const respuesta = await fetch("/api/chat",{
