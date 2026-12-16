@@ -892,7 +892,33 @@ document.getElementById("chat-form")
             }
         });
     }
+    // MOTOR DE INFERENCIA
+    const inferencia = consultarInferencia(texto);
 
+    // INCORPORAR INFERENCIAS AL CONTEXTO
+    if (inferencia.inferencias.length > 0) {
+
+        const nuevasRelaciones = inferencia.inferencias.flatMap(item =>
+            item.pasos.map(paso => ({
+                tema1: paso.tema1,
+                tema2: paso.tema2,
+                relacion: paso.relacion,
+                explicacion: "Paso de una cadena de inferencias."
+            }))
+        );
+
+        contexto.relaciones.push(...nuevasRelaciones);
+
+        inferencia.conocimientosRelacionados.forEach(item => {
+            const existe = contexto.conocimientos.some(conocimiento =>
+                conocimiento.tema === item.tema
+            );
+
+            if (!existe) {
+                contexto.conocimientos.push(item);
+            }
+        });
+    }
     try {
         const respuesta = await fetch("/api/chat",{
             method:"POST",
