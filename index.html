@@ -895,6 +895,7 @@ document.getElementById("chat-form")
     // MOTOR DE INFERENCIA
     const inferencia = consultarInferencia(texto);
 
+   
     // INCORPORAR INFERENCIAS AL CONTEXTO
     if (inferencia.inferencias.length > 0) {
 
@@ -911,14 +912,27 @@ document.getElementById("chat-form")
 
         inferencia.conocimientosRelacionados.forEach(item => {
             const existe = contexto.conocimientos.some(conocimiento =>
-                conocimiento.tema === item.tema
+                conocimiento.tema === item.tema &&
+                conocimiento.conocimiento === item.conocimiento
             );
 
             if (!existe) {
                 contexto.conocimientos.push(item);
             }
         });
+
+        // AÑADIR LAS CONCLUSIONES GENERADAS
+        inferencia.inferencias.forEach(item => {
+            if (item.conclusion) {
+                contexto.conocimientos.push({
+                    tema: "Conclusión inferida por ROX",
+                    conocimiento: item.conclusion,
+                    fuente: "Motor de inferencia"
+                });
+            }
+        });
     }
+
     try {
         const respuesta = await fetch("/api/chat",{
             method:"POST",
