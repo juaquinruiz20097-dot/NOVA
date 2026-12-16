@@ -7,38 +7,70 @@ const PORT = process.env.PORT || 3000;
 app.use(express.json({ limit: "1mb" }));
 app.use(express.static(__dirname));
 
-// ESTADO DE NOVA
+// ESTADO DE ROX
 app.get("/api/estado", (req, res) => {
     res.json({
-        nombre: "NOVA",
-        version: "4.0.0",
+        nombre: "ROX",
+        version: "5.0.0",
         estado: "servidor_activo",
         cerebro: "preparado",
+        relaciones: "activas",
         inteligenciaArtificial: false
     });
 });
 
-// PROCESAMIENTO LOCAL DEL CONTEXTO
+// PROCESAMIENTO DEL CONTEXTO
 function procesarContexto(contexto, mensaje) {
-    if (!contexto || typeof contexto !== "object") {
-        return [];
-    }
+    const datos = contexto && typeof contexto === "object"
+        ? contexto
+        : {};
 
-    const conocimientos = Array.isArray(contexto.conocimientos)
-        ? contexto.conocimientos
+    const conocimientos = Array.isArray(datos.conocimientos)
+        ? datos.conocimientos
         : [];
 
-    const recuerdos = Array.isArray(contexto.recuerdos)
-        ? contexto.recuerdos
+    const recuerdos = Array.isArray(datos.recuerdos)
+        ? datos.recuerdos
+        : [];
+
+    const relaciones = Array.isArray(datos.relaciones)
+        ? datos.relaciones
         : [];
 
     return {
         conocimientos,
         recuerdos,
+        relaciones,
         cantidadConocimientos: conocimientos.length,
         cantidadRecuerdos: recuerdos.length,
+        cantidadRelaciones: relaciones.length,
         mensaje
     };
+}
+
+// CONSTRUIR RESPUESTA CON CONOCIMIENTOS
+function responderConocimientos(conocimientos) {
+    const resultados = conocimientos.slice(0, 3);
+
+    return resultados.map(item =>
+        `Tema: ${item.tema}\n${item.conocimiento}`
+    ).join("\n\n");
+}
+
+// CONSTRUIR RESPUESTA CON RELACIONES
+function responderConRelaciones(relaciones) {
+    const resultados = relaciones.slice(0, 5);
+
+    return resultados.map(item => {
+        let texto =
+            `${item.tema1} ${item.relacion} ${item.tema2}`;
+
+        if (item.explicacion) {
+            texto += `\nExplicación: ${item.explicacion}`;
+        }
+
+        return texto;
+    }).join("\n\n");
 }
 
 // GENERADOR LOCAL DE RESPUESTAS
@@ -48,19 +80,31 @@ function generarRespuestaLocal(mensaje, contexto) {
     const datos = procesarContexto(contexto, mensaje);
 
     if (/^(hola|buenas|hey)\b/.test(texto)) {
-        return "¡Hola! Soy NOVA. Estoy preparada para conversar y consultar la información que tengo almacenada.";
+        return "¡Hola! Soy ROX. Estoy preparada para conversar, consultar mis conocimientos y relacionar conceptos almacenados.";
     }
 
-    if (datos.conocimientos.length > 0) {
-        const resultados = datos.conocimientos.slice(0, 3);
+    const tieneConocimientos = datos.conocimientos.length > 0;
+    const tieneRelaciones = datos.relaciones.length > 0;
 
-        const respuestas = resultados.map(item => {
-            return `Tema: ${item.tema}\n${item.conocimiento}`;
-        });
+    if (tieneConocimientos || tieneRelaciones) {
+        let respuesta =
+            "He encontrado información relacionada en mi base de conocimientos:\n\n";
 
-        return "He encontrado información relacionada en mi base de conocimientos:\n\n"
-            + respuestas.join("\n\n")
-            + "\n\nFuente: información almacenada en mi memoria de conocimientos.";
+        if (tieneConocimientos) {
+            respuesta +=
+                responderConocimientos(datos.conocimientos);
+        }
+
+        if (tieneRelaciones) {
+            respuesta +=
+                (tieneConocimientos ? "\n\nRelaciones entre conceptos:\n\n" : "")
+                + responderConRelaciones(datos.relaciones);
+        }
+
+        respuesta +=
+            "\n\nFuente: información almacenada en mi memoria de conocimientos y relaciones.";
+
+        return respuesta;
     }
 
     if (/\b(quien|que|como|cuando|donde|por que|cuanto)\b/.test(texto)) {
@@ -82,22 +126,25 @@ app.post("/api/chat", (req, res) => {
             });
         }
 
+        const datos = procesarContexto(contexto, mensaje);
+
         const respuesta = generarRespuestaLocal(
             mensaje,
             contexto
         );
 
         res.json({
-            nombre: "NOVA",
-            version: "4.0.0",
+            nombre: "ROX",
+            version: "5.0.0",
             respuesta,
-            conocimientosConsultados:
-                contexto?.conocimientos?.length || 0,
+            conocimientosConsultados: datos.cantidadConocimientos,
+            recuerdosConsultados: datos.cantidadRecuerdos,
+            relacionesConsultadas: datos.cantidadRelaciones,
             modo: "procesamiento_local"
         });
 
     } catch (error) {
-        console.error("Error en NOVA:", error);
+        console.error("Error en ROX:", error);
 
         res.status(500).json({
             error: "Ha ocurrido un error al procesar el mensaje."
@@ -107,5 +154,5 @@ app.post("/api/chat", (req, res) => {
 
 // INICIAR SERVIDOR
 app.listen(PORT, () => {
-    console.log(`NOVA funcionando en el puerto ${PORT}`);
+    console.log(`ROX funcionando en el puerto ${PORT}`);
 });
