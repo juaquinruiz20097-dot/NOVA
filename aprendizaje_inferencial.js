@@ -1,6 +1,6 @@
 
 const ROX_APRENDIZAJE_INFERENCIAL = {
-    version: "1.0.0",
+    version: "2.0.0",
 
     normalizar(texto) {
         return String(texto || "")
@@ -24,42 +24,57 @@ const ROX_APRENDIZAJE_INFERENCIAL = {
         let duplicadas = 0;
 
         inferencias.forEach(inferencia => {
-            if (!Array.isArray(inferencia.pasos)) return;
+            if (!Array.isArray(inferencia.pasos) ||
+                inferencia.pasos.length < 2) {
+                return;
+            }
 
-            inferencia.pasos.forEach(paso => {
-                if (!paso.tema1 || !paso.tema2 || !paso.relacion) {
-                    return;
-                }
+            const pasos = inferencia.pasos;
 
-                const tema1 = this.normalizar(paso.tema1);
-                const tema2 = this.normalizar(paso.tema2);
-                const relacion = this.normalizar(paso.relacion);
+            const temaInicial = pasos[0].tema1;
+            const temaFinal = pasos[pasos.length - 1].tema2;
 
-                const existe = relaciones.some(item =>
-                    this.normalizar(item.tema1) === tema1 &&
-                    this.normalizar(item.tema2) === tema2 &&
-                    this.normalizar(item.relacion) === relacion
-                );
+            const tema1 = this.normalizar(temaInicial);
+            const tema2 = this.normalizar(temaFinal);
 
-                if (existe) {
-                    duplicadas++;
-                    return;
-                }
+            if (!tema1 || !tema2 || tema1 === tema2) return;
 
-                const nueva = {
-                    id: crypto.randomUUID(),
-                    tema1: paso.tema1,
-                    tema2: paso.tema2,
-                    relacion: paso.relacion,
-                    explicacion: "Relación incorporada mediante aprendizaje inferencial.",
-                    origen: "inferencia",
-                    verificada: false,
-                    fecha: new Date().toISOString()
-                };
+            const relacionNueva =
+                "se conecta mediante una cadena con";
 
-                relaciones.push(nueva);
-                aprendidas.push(nueva);
-            });
+            const existe = relaciones.some(item =>
+                this.normalizar(item.tema1) === tema1 &&
+                this.normalizar(item.tema2) === tema2 &&
+                this.normalizar(item.relacion) ===
+                    this.normalizar(relacionNueva)
+            );
+
+            if (existe) {
+                duplicadas++;
+                return;
+            }
+
+            const explicacion = pasos.map(paso =>
+                paso.tema1 + " " +
+                paso.relacion + " " +
+                paso.tema2
+            ).join("; ");
+
+            const nueva = {
+                id: crypto.randomUUID(),
+                tema1: temaInicial,
+                tema2: temaFinal,
+                relacion: relacionNueva,
+                explicacion:
+                    "Relación deducida mediante esta cadena: " +
+                    explicacion,
+                origen: "inferencia",
+                verificada: false,
+                fecha: new Date().toISOString()
+            };
+
+            relaciones.push(nueva);
+            aprendidas.push(nueva);
         });
 
         if (aprendidas.length > 0) {
