@@ -1,7 +1,7 @@
 
-const NOVA_CEREBRO = {
-    version: "3.0.0",
-    nombre: "NOVA",
+const ROX_CEREBRO = {
+    version: "4.0.0",
+    nombre: "ROX",
 
     analizarMensaje(mensaje) {
         const texto = mensaje.toLowerCase().trim();
@@ -64,10 +64,13 @@ const NOVA_CEREBRO = {
             );
         });
 
+        const relacionesRelacionadas = buscarRelaciones(mensaje);
+
         return {
             analisis,
             recuerdos: recuerdosRelacionados,
-            conocimientos: conocimientosRelacionados
+            conocimientos: conocimientosRelacionados,
+            relaciones: relacionesRelacionadas
         };
     },
 
@@ -87,6 +90,7 @@ const NOVA_CEREBRO = {
             personalidad,
             recuerdos: contexto.recuerdos,
             conocimientos: contexto.conocimientos,
+            relaciones: contexto.relaciones,
             analisis: contexto.analisis
         };
     }
@@ -94,8 +98,8 @@ const NOVA_CEREBRO = {
 
 function consultarCerebro() {
     return {
-        nombre: NOVA_CEREBRO.nombre,
-        version: NOVA_CEREBRO.version,
+        nombre: ROX_CEREBRO.nombre,
+        version: ROX_CEREBRO.version,
         estado: "preparado",
         funciones: [
             "Análisis de mensajes",
@@ -103,6 +107,7 @@ function consultarCerebro() {
             "Búsqueda de recuerdos",
             "Consulta de conocimientos",
             "Consulta de personalidad",
+            "Relación entre conceptos",
             "Construcción de contexto"
         ]
     };
