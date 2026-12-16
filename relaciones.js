@@ -1,69 +1,30 @@
-
-const CLAVE_RELACIONES = "nova_relaciones";
-
-function obtenerRelaciones() {
-    try {
-        return JSON.parse(
-            localStorage.getItem(CLAVE_RELACIONES)
-        ) || [];
-    } catch {
-        return [];
-    }
-}
-
-function crearRelacion(tema1, tema2, relacion, explicacion = "") {
-    if (!tema1 || !tema2 || !relacion) {
-        throw new Error("Debes completar los dos temas y su relación.");
-    }
-
-    const relaciones = obtenerRelaciones();
-
-    const nueva = {
-        id: crypto.randomUUID(),
-        tema1: tema1.trim(),
-        tema2: tema2.trim(),
-        relacion: relacion.trim(),
-        explicacion: explicacion.trim(),
-        fecha: new Date().toISOString()
-    };
-
-    relaciones.push(nueva);
-
-    localStorage.setItem(
-        CLAVE_RELACIONES,
-        JSON.stringify(relaciones)
-    );
-
-    return nueva;
-}
-
 function buscarRelaciones(tema) {
-    const consulta = tema.toLowerCase().trim();
+    const palabras = tema.toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[¿?¡!,.;:]/g, "")
+        .split(/\s+/)
+        .filter(p =>
+            p.length > 2 &&
+            !["como", "relacionan", "relaciona", "entre",
+              "que", "con", "para", "los", "las", "una",
+              "uno", "del", "por", "existe"].includes(p)
+        );
 
-    return obtenerRelaciones().filter(item =>
-        item.tema1.toLowerCase().includes(consulta) ||
-        item.tema2.toLowerCase().includes(consulta) ||
-        item.relacion.toLowerCase().includes(consulta) ||
-        item.explicacion.toLowerCase().includes(consulta)
-    );
-}
+    if (!palabras.length) return [];
 
-function eliminarRelacion(id) {
-    const relaciones = obtenerRelaciones().filter(
-        item => item.id !== id
-    );
+    return obtenerRelaciones().filter(item => {
+        const contenido = [
+            item.tema1,
+            item.tema2,
+            item.relacion,
+            item.explicacion
+        ].join(" ").toLowerCase()
+         .normalize("NFD")
+         .replace(/[\u0300-\u036f]/g, "");
 
-    localStorage.setItem(
-        CLAVE_RELACIONES,
-        JSON.stringify(relaciones)
-    );
-}
-
-function consultarEstadisticasRelaciones() {
-    const relaciones = obtenerRelaciones();
-
-    return {
-        total: relaciones.length,
-        estado: "activo"
-    };
+        return palabras.some(palabra =>
+            contenido.includes(palabra)
+        );
+    });
 }
