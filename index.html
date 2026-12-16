@@ -4,7 +4,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NOVA | Inteligencia Artificial</title>
+<title>ROX | Inteligencia Artificial</title>
+
 <style>
 :root {
     --fondo:#080d18;
@@ -137,6 +138,7 @@ textarea.field { min-height:95px;resize:vertical; }
     background:#1a3152;color:#82b4ff;font-size:11px;margin:3px;
 }
 .list-empty { color:var(--secundario);padding:15px 0;font-size:13px; }
+
 @media(max-width:750px) {
     .app { flex-direction:column; }
     .sidebar {
@@ -153,157 +155,290 @@ textarea.field { min-height:95px;resize:vertical; }
 }
 </style>
 </head>
+
 <body>
 <div class="app">
+
 <aside class="sidebar">
     <div class="logo">
         <div class="logo-icon">✧</div>
-        <div><h1>NOVA</h1><small>INTELIGENCIA ARTIFICIAL</small></div>
+        <div>
+            <h1>ROX</h1>
+            <small>INTELIGENCIA ARTIFICIAL</small>
+        </div>
     </div>
+
     <nav class="menu">
         <button class="active" data-page="inicio">⌂ Inicio</button>
         <button data-page="chat">◉ Conversación</button>
         <button data-page="memoria">◈ Memoria</button>
         <button data-page="conocimientos">▤ Conocimientos</button>
         <button data-page="aprendizaje">✎ Aprendizaje</button>
+        <button data-page="relaciones">⌘ Relaciones</button>
         <button data-page="personalidad">✧ Personalidad</button>
     </nav>
+
     <div class="sidebar-status">
         <span class="status-dot"></span>
         Servidor conectado
-        <p>Modelo de IA: pendiente</p>
+        <p>Procesamiento local activo</p>
     </div>
 </aside>
 
 <main class="main">
+
 <header class="topbar">
     <div>
         <h2 id="page-title">Inicio</h2>
         <p>Tu proyecto de inteligencia artificial</p>
     </div>
-    <div class="status-label">● NOVA ACTIVA</div>
+    <div class="status-label">● ROX ACTIVA</div>
 </header>
 
+<!-- INICIO -->
 <section class="page active" id="inicio">
     <div class="card hero">
         <div class="hero-icon">✧</div>
-        <h2>NOVA</h2>
+        <h2>ROX</h2>
         <p>Una inteligencia artificial diseñada para aprender,
-        evolucionar y desarrollar una identidad propia.</p>
+        evolucionar, relacionar conocimientos y desarrollar una identidad propia.</p>
         <span class="tag">Creatividad</span>
         <span class="tag">Memoria</span>
+        <span class="tag">Aprendizaje</span>
+        <span class="tag">Relaciones</span>
         <span class="tag">Evolución</span>
     </div>
+
     <div class="grid">
-        <div class="stat"><strong id="total-recuerdos">0</strong><span>Recuerdos almacenados</span></div>
-        <div class="stat"><strong id="total-conocimientos">0</strong><span>Conocimientos almacenados</span></div>
-        <div class="stat"><strong id="total-evoluciones">0</strong><span>Cambios de personalidad</span></div>
-        <div class="stat"><strong id="total-aprendizajes">0</strong><span>Aprendizajes registrados</span></div>
+        <div class="stat">
+            <strong id="total-recuerdos">0</strong>
+            <span>Recuerdos almacenados</span>
+        </div>
+        <div class="stat">
+            <strong id="total-conocimientos">0</strong>
+            <span>Conocimientos almacenados</span>
+        </div>
+        <div class="stat">
+            <strong id="total-evoluciones">0</strong>
+            <span>Cambios de personalidad</span>
+        </div>
+        <div class="stat">
+            <strong id="total-aprendizajes">0</strong>
+            <span>Aprendizajes registrados</span>
+        </div>
+        <div class="stat">
+            <strong id="total-relaciones">0</strong>
+            <span>Relaciones entre conceptos</span>
+        </div>
     </div>
+
     <div class="card">
-        <h3>Estado de NOVA</h3>
-        <p class="muted">El servidor está publicado. Los módulos de memoria,
-        conocimientos, aprendizaje, personalidad y cerebro están preparados.
-        El modelo de inteligencia artificial todavía no está conectado.</p>
+        <h3>Estado de ROX</h3>
+        <p class="muted">
+            El servidor está publicado. Los módulos de memoria,
+            conocimientos, aprendizaje, personalidad, cerebro
+            y relaciones están preparados.
+            El procesamiento actual utiliza reglas y conocimientos almacenados;
+            todavía no hay un modelo generativo conectado.
+        </p>
     </div>
 </section>
 
+<!-- CONVERSACIÓN -->
 <section class="page" id="chat">
     <div class="card chat-box">
-        <h3>Conversación con NOVA</h3>
+        <h3>Conversación con ROX</h3>
+
         <div class="messages" id="messages">
-            <div class="message nova">Hola. Soy NOVA. Mi interfaz está preparada,
-            pero todavía necesito conectar un modelo de IA para mantener
-            conversaciones inteligentes.</div>
+            <div class="message nova">
+                Hola. Soy ROX. Estoy preparada para conversar,
+                consultar mis conocimientos y utilizar la información
+                que tengo almacenada.
+            </div>
         </div>
+
         <form class="chat-form" id="chat-form">
-            <input class="field" id="chat-input" placeholder="Escribe un mensaje..." autocomplete="off" required>
+            <input class="field" id="chat-input"
+                placeholder="Escribe un mensaje..."
+                autocomplete="off" required>
             <button class="primary" type="submit">Enviar</button>
         </form>
     </div>
 </section>
 
+<!-- MEMORIA -->
 <section class="page" id="memoria">
     <div class="card">
         <h3>Memoria episódica</h3>
-        <p class="muted">Recuerdos y experiencias almacenados en este navegador.</p>
-        <input class="field" id="recuerdo-texto" placeholder="Escribe un recuerdo">
-        <input class="field" id="recuerdo-categoria" placeholder="Categoría">
-        <button class="primary" id="guardar-recuerdo">Guardar recuerdo</button>
+        <p class="muted">
+            Recuerdos y experiencias almacenados en este navegador.
+        </p>
+        <input class="field" id="recuerdo-texto"
+            placeholder="Escribe un recuerdo">
+        <input class="field" id="recuerdo-categoria"
+            placeholder="Categoría">
+        <button class="primary" id="guardar-recuerdo">
+            Guardar recuerdo
+        </button>
     </div>
+
     <div class="card">
         <h3>Buscar recuerdos</h3>
-        <input class="field" id="buscar-recuerdo" placeholder="Buscar...">
+        <input class="field" id="buscar-recuerdo"
+            placeholder="Buscar...">
         <div id="lista-recuerdos"></div>
     </div>
 </section>
 
+<!-- CONOCIMIENTOS -->
 <section class="page" id="conocimientos">
     <div class="card">
         <h3>Base de conocimientos</h3>
-        <p class="muted">Información que NOVA puede almacenar y consultar.</p>
-        <input class="field" id="conocimiento-tema" placeholder="Tema">
-        <textarea class="field" id="conocimiento-texto" placeholder="Escribe el conocimiento"></textarea>
-        <input class="field" id="conocimiento-fuente" placeholder="Fuente">
-        <button class="primary" id="guardar-conocimiento">Guardar conocimiento</button>
+        <p class="muted">
+            Información que ROX puede almacenar y consultar.
+        </p>
+        <input class="field" id="conocimiento-tema"
+            placeholder="Tema">
+        <textarea class="field" id="conocimiento-texto"
+            placeholder="Escribe el conocimiento"></textarea>
+        <input class="field" id="conocimiento-fuente"
+            placeholder="Fuente">
+        <button class="primary" id="guardar-conocimiento">
+            Guardar conocimiento
+        </button>
     </div>
+
     <div class="card">
         <h3>Buscar conocimientos</h3>
-        <input class="field" id="buscar-conocimiento" placeholder="Buscar...">
+        <input class="field" id="buscar-conocimiento"
+            placeholder="Buscar...">
         <div id="lista-conocimientos"></div>
     </div>
 </section>
 
+<!-- APRENDIZAJE -->
 <section class="page" id="aprendizaje">
     <div class="card">
-        <h3>Enseñar a NOVA</h3>
-        <p class="muted">Añade información a su base de conocimientos.
-        Si el tema ya existe, se actualizará.</p>
-        <input class="field" id="aprendizaje-tema" placeholder="¿Qué tema quieres enseñarle?">
-        <textarea class="field" id="aprendizaje-informacion" placeholder="Escribe la información que quieres enseñarle"></textarea>
-        <input class="field" id="aprendizaje-fuente" placeholder="Fuente (opcional)">
-        <button class="primary" id="ensenar-nova">Enseñar a NOVA</button>
+        <h3>Enseñar a ROX</h3>
+        <p class="muted">
+            Añade información a su base de conocimientos.
+            Si el tema ya existe, se actualizará.
+        </p>
+        <input class="field" id="aprendizaje-tema"
+            placeholder="¿Qué tema quieres enseñarle?">
+        <textarea class="field" id="aprendizaje-informacion"
+            placeholder="Escribe la información que quieres enseñarle"></textarea>
+        <input class="field" id="aprendizaje-fuente"
+            placeholder="Fuente (opcional)">
+        <button class="primary" id="ensenar-nova">
+            Enseñar a ROX
+        </button>
     </div>
+
     <div class="card">
         <h3>Estado del aprendizaje</h3>
         <div class="grid">
-            <div class="stat"><strong id="aprendizaje-total">0</strong><span>Conocimientos actuales</span></div>
-            <div class="stat"><strong id="aprendizaje-historial">0</strong><span>Acciones registradas</span></div>
+            <div class="stat">
+                <strong id="aprendizaje-total">0</strong>
+                <span>Conocimientos actuales</span>
+            </div>
+            <div class="stat">
+                <strong id="aprendizaje-historial">0</strong>
+                <span>Acciones registradas</span>
+            </div>
         </div>
     </div>
+
     <div class="card">
         <h3>Historial de aprendizaje</h3>
         <div id="lista-aprendizaje"></div>
     </div>
 </section>
 
+<!-- RELACIONES -->
+<section class="page" id="relaciones">
+    <div class="card">
+        <h3>Relaciones entre conocimientos</h3>
+        <p class="muted">
+            Enseña a ROX cómo se conectan dos conceptos.
+        </p>
+
+        <input class="field" id="relacion-tema1"
+            placeholder="Primer concepto">
+
+        <input class="field" id="relacion-tema2"
+            placeholder="Segundo concepto">
+
+        <input class="field" id="relacion-tipo"
+            placeholder="Tipo de relación (por ejemplo: utiliza, produce, depende de)">
+
+        <textarea class="field" id="relacion-explicacion"
+            placeholder="Explica cómo se relacionan ambos conceptos"></textarea>
+
+        <button class="primary" id="guardar-relacion">
+            Guardar relación
+        </button>
+    </div>
+
+    <div class="card">
+        <h3>Buscar relaciones</h3>
+        <input class="field" id="buscar-relacion"
+            placeholder="Buscar un concepto o relación...">
+        <div id="lista-relaciones"></div>
+    </div>
+
+    <div class="card">
+        <h3>Estado de las relaciones</h3>
+        <div class="grid">
+            <div class="stat">
+                <strong id="relaciones-total">0</strong>
+                <span>Relaciones almacenadas</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PERSONALIDAD -->
 <section class="page" id="personalidad">
     <div class="card">
-        <h3>Identidad de NOVA</h3>
-        <p class="muted">Personalidad inicial y valores fundamentales.</p>
+        <h3>Identidad de ROX</h3>
+        <p class="muted">
+            Personalidad inicial y valores fundamentales.
+        </p>
         <div id="identidad"></div>
     </div>
+
     <div class="card">
         <h3>Evolución de personalidad</h3>
-        <p class="muted">Registra cambios en las preferencias y el estilo de comunicación de NOVA.</p>
-        <input class="field" id="cambio-personalidad" placeholder="¿Qué aspecto debería cambiar?">
-        <input class="field" id="motivo-personalidad" placeholder="Motivo del cambio">
-        <button class="primary" id="guardar-evolucion">Registrar evolución</button>
+        <p class="muted">
+            Registra cambios en las preferencias y el estilo
+            de comunicación de ROX.
+        </p>
+        <input class="field" id="cambio-personalidad"
+            placeholder="¿Qué aspecto debería cambiar?">
+        <input class="field" id="motivo-personalidad"
+            placeholder="Motivo del cambio">
+        <button class="primary" id="guardar-evolucion">
+            Registrar evolución
+        </button>
     </div>
+
     <div class="card">
         <h3>Historial de evolución</h3>
         <div id="lista-evolucion"></div>
     </div>
 </section>
+
 </main>
 </div>
 
-<!-- CARGA ÚNICA DE LOS MÓDULOS -->
+<!-- CARGA DE LOS MÓDULOS -->
 <script src="memoria.js"></script>
 <script src="conocimientos.js"></script>
 <script src="aprendizaje.js"></script>
 <script src="personalidad.js"></script>
 <script src="cerebro.js"></script>
+<script src="relaciones.js"></script>
 
 <script>
 // NAVEGACIÓN
@@ -313,17 +448,27 @@ const titulos = {
     memoria:"Memoria",
     conocimientos:"Conocimientos",
     aprendizaje:"Aprendizaje",
+    relaciones:"Relaciones",
     personalidad:"Personalidad"
 };
 
 document.querySelectorAll("[data-page]").forEach(boton => {
     boton.addEventListener("click", () => {
-        document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
-        document.querySelectorAll("[data-page]").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".page").forEach(p =>
+            p.classList.remove("active")
+        );
+
+        document.querySelectorAll("[data-page]").forEach(b =>
+            b.classList.remove("active")
+        );
+
         const pagina = boton.dataset.page;
+
         document.getElementById(pagina).classList.add("active");
         boton.classList.add("active");
-        document.getElementById("page-title").textContent = titulos[pagina];
+        document.getElementById("page-title").textContent =
+            titulos[pagina];
+
         actualizarTodo();
     });
 });
@@ -331,46 +476,76 @@ document.querySelectorAll("[data-page]").forEach(boton => {
 // UTILIDADES
 function escaparHTML(texto) {
     return String(texto).replace(/[&<>"']/g, caracter => ({
-        "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+        "&":"&amp;",
+        "<":"&lt;",
+        ">":"&gt;",
+        '"':"&quot;",
+        "'":"&#039;"
     })[caracter]);
 }
+
 function mostrarFecha(fecha) {
     return new Date(fecha).toLocaleString("es-ES");
 }
 
 // MEMORIA
 function pintarRecuerdos() {
-    const texto = document.getElementById("buscar-recuerdo").value.toLowerCase();
+    const texto = document.getElementById("buscar-recuerdo")
+        .value.toLowerCase();
+
     const recuerdos = obtenerRecuerdos().filter(item =>
         item.recuerdo.toLowerCase().includes(texto) ||
         (item.categoria || "").toLowerCase().includes(texto)
     );
+
     const lista = document.getElementById("lista-recuerdos");
+
     if (!recuerdos.length) {
-        lista.innerHTML = '<div class="list-empty">No hay recuerdos.</div>';
+        lista.innerHTML =
+            '<div class="list-empty">No hay recuerdos.</div>';
         return;
     }
+
     lista.innerHTML = recuerdos.slice().reverse().map(item => `
         <div class="item">
             <p>${escaparHTML(item.recuerdo)}</p>
-            <small>${escaparHTML(item.categoria || "Conversación")} · ${mostrarFecha(item.fecha)}</small><br>
-            <button class="danger" data-delete-memory="${escaparHTML(item.id)}">Eliminar</button>
+            <small>
+                ${escaparHTML(item.categoria || "Conversación")}
+                · ${mostrarFecha(item.fecha)}
+            </small><br>
+            <button class="danger"
+                data-delete-memory="${escaparHTML(item.id)}">
+                Eliminar
+            </button>
         </div>
     `).join("");
 }
-document.getElementById("guardar-recuerdo").addEventListener("click", () => {
-    const texto = document.getElementById("recuerdo-texto").value.trim();
-    const categoria = document.getElementById("recuerdo-categoria").value.trim() || "Conversación";
+
+document.getElementById("guardar-recuerdo")
+.addEventListener("click", () => {
+    const texto = document.getElementById("recuerdo-texto")
+        .value.trim();
+
+    const categoria = document.getElementById("recuerdo-categoria")
+        .value.trim() || "Conversación";
+
     if (!texto) return;
+
     guardarRecuerdo(texto,categoria);
+
     document.getElementById("recuerdo-texto").value = "";
     pintarRecuerdos();
     actualizarTodo();
 });
-document.getElementById("buscar-recuerdo").addEventListener("input",pintarRecuerdos);
-document.getElementById("lista-recuerdos").addEventListener("click",event => {
+
+document.getElementById("buscar-recuerdo")
+.addEventListener("input",pintarRecuerdos);
+
+document.getElementById("lista-recuerdos")
+.addEventListener("click",event => {
     const boton = event.target.closest("[data-delete-memory]");
     if (!boton) return;
+
     eliminarRecuerdo(boton.dataset.deleteMemory);
     pintarRecuerdos();
     actualizarTodo();
@@ -378,41 +553,66 @@ document.getElementById("lista-recuerdos").addEventListener("click",event => {
 
 // CONOCIMIENTOS
 function pintarConocimientos() {
-    const texto = document.getElementById("buscar-conocimiento").value.toLowerCase();
+    const texto = document.getElementById("buscar-conocimiento")
+        .value.toLowerCase();
+
     const conocimientos = obtenerConocimientos().filter(item =>
         item.tema.toLowerCase().includes(texto) ||
         item.conocimiento.toLowerCase().includes(texto)
     );
+
     const lista = document.getElementById("lista-conocimientos");
+
     if (!conocimientos.length) {
-        lista.innerHTML = '<div class="list-empty">No hay conocimientos.</div>';
+        lista.innerHTML =
+            '<div class="list-empty">No hay conocimientos.</div>';
         return;
     }
+
     lista.innerHTML = conocimientos.slice().reverse().map(item => `
         <div class="item">
             <strong>${escaparHTML(item.tema)}</strong>
             <p>${escaparHTML(item.conocimiento)}</p>
             <small>Fuente: ${escaparHTML(item.fuente || "Usuario")}</small><br>
-            <button class="danger" data-delete-knowledge="${escaparHTML(item.id)}">Eliminar</button>
+            <button class="danger"
+                data-delete-knowledge="${escaparHTML(item.id)}">
+                Eliminar
+            </button>
         </div>
     `).join("");
 }
-document.getElementById("guardar-conocimiento").addEventListener("click",() => {
-    const tema = document.getElementById("conocimiento-tema").value.trim();
-    const texto = document.getElementById("conocimiento-texto").value.trim();
-    const fuente = document.getElementById("conocimiento-fuente").value.trim() || "Usuario";
+
+document.getElementById("guardar-conocimiento")
+.addEventListener("click",() => {
+    const tema = document.getElementById("conocimiento-tema")
+        .value.trim();
+
+    const texto = document.getElementById("conocimiento-texto")
+        .value.trim();
+
+    const fuente = document.getElementById("conocimiento-fuente")
+        .value.trim() || "Usuario";
+
     if (!tema || !texto) return;
+
     guardarConocimiento(tema,texto,fuente);
+
     document.getElementById("conocimiento-tema").value = "";
     document.getElementById("conocimiento-texto").value = "";
     document.getElementById("conocimiento-fuente").value = "";
+
     pintarConocimientos();
     actualizarTodo();
 });
-document.getElementById("buscar-conocimiento").addEventListener("input",pintarConocimientos);
-document.getElementById("lista-conocimientos").addEventListener("click",event => {
+
+document.getElementById("buscar-conocimiento")
+.addEventListener("input",pintarConocimientos);
+
+document.getElementById("lista-conocimientos")
+.addEventListener("click",event => {
     const boton = event.target.closest("[data-delete-knowledge]");
     if (!boton) return;
+
     eliminarConocimiento(boton.dataset.deleteKnowledge);
     pintarConocimientos();
     actualizarTodo();
@@ -422,80 +622,219 @@ document.getElementById("lista-conocimientos").addEventListener("click",event =>
 function pintarAprendizaje() {
     const historial = consultarHistorialAprendizaje();
     const estado = consultarEstadoAprendizaje();
-    document.getElementById("aprendizaje-total").textContent = estado.conocimientosGuardados;
-    document.getElementById("aprendizaje-historial").textContent = estado.aprendizajesRegistrados;
-    document.getElementById("total-aprendizajes").textContent = estado.aprendizajesRegistrados;
+
+    document.getElementById("aprendizaje-total").textContent =
+        estado.conocimientosGuardados;
+
+    document.getElementById("aprendizaje-historial").textContent =
+        estado.aprendizajesRegistrados;
+
+    document.getElementById("total-aprendizajes").textContent =
+        estado.aprendizajesRegistrados;
 
     const lista = document.getElementById("lista-aprendizaje");
+
     if (!historial.length) {
-        lista.innerHTML = '<div class="list-empty">NOVA todavía no ha registrado aprendizajes.</div>';
+        lista.innerHTML =
+            '<div class="list-empty">ROX todavía no ha registrado aprendizajes.</div>';
         return;
     }
+
     lista.innerHTML = historial.slice().reverse().map(item => `
         <div class="item">
             <strong>${escaparHTML(item.tema)}</strong>
             <p>${escaparHTML(item.informacion)}</p>
-            <small>${item.accion === "actualizacion" ? "Conocimiento actualizado" : "Nuevo conocimiento"} · ${escaparHTML(item.fuente || "Usuario")}</small><br>
+            <small>
+                ${item.accion === "actualizacion"
+                    ? "Conocimiento actualizado"
+                    : "Nuevo conocimiento"}
+                · ${escaparHTML(item.fuente || "Usuario")}
+            </small><br>
             <small>${mostrarFecha(item.fecha)}</small>
         </div>
     `).join("");
 }
-document.getElementById("ensenar-nova").addEventListener("click",() => {
-    const tema = document.getElementById("aprendizaje-tema").value.trim();
-    const informacion = document.getElementById("aprendizaje-informacion").value.trim();
-    const fuente = document.getElementById("aprendizaje-fuente").value.trim() || "Usuario";
+
+document.getElementById("ensenar-nova")
+.addEventListener("click",() => {
+    const tema = document.getElementById("aprendizaje-tema")
+        .value.trim();
+
+    const informacion = document.getElementById("aprendizaje-informacion")
+        .value.trim();
+
+    const fuente = document.getElementById("aprendizaje-fuente")
+        .value.trim() || "Usuario";
+
     if (!tema || !informacion) {
         alert("Escribe un tema y la información que quieres enseñar.");
         return;
     }
+
     try {
         aprender(tema,informacion,fuente);
+
         document.getElementById("aprendizaje-tema").value = "";
         document.getElementById("aprendizaje-informacion").value = "";
         document.getElementById("aprendizaje-fuente").value = "";
+
         pintarAprendizaje();
         pintarConocimientos();
         actualizarTodo();
-        alert("Información guardada en la base de conocimientos de NOVA.");
+
+        alert("Información guardada en la base de conocimientos de ROX.");
     } catch(error) {
         alert(error.message || "No se pudo guardar la información.");
     }
+});
+
+// RELACIONES
+function pintarRelaciones() {
+    const texto = document.getElementById("buscar-relacion")
+        .value.toLowerCase().trim();
+
+    const relaciones = buscarRelaciones(texto);
+    const lista = document.getElementById("lista-relaciones");
+
+    document.getElementById("relaciones-total").textContent =
+        obtenerRelaciones().length;
+
+    document.getElementById("total-relaciones").textContent =
+        obtenerRelaciones().length;
+
+    if (!relaciones.length) {
+        lista.innerHTML =
+            '<div class="list-empty">Todavía no hay relaciones guardadas.</div>';
+        return;
+    }
+
+    lista.innerHTML = relaciones.slice().reverse().map(item => `
+        <div class="item">
+            <strong>${escaparHTML(item.tema1)}</strong>
+            <p>
+                ${escaparHTML(item.relacion)}
+                <strong>${escaparHTML(item.tema2)}</strong>
+            </p>
+            ${item.explicacion
+                ? `<p>${escaparHTML(item.explicacion)}</p>`
+                : ""}
+            <small>${mostrarFecha(item.fecha)}</small><br>
+            <button class="danger"
+                data-delete-relation="${escaparHTML(item.id)}">
+                Eliminar
+            </button>
+        </div>
+    `).join("");
+}
+
+document.getElementById("guardar-relacion")
+.addEventListener("click",() => {
+    const tema1 = document.getElementById("relacion-tema1")
+        .value.trim();
+
+    const tema2 = document.getElementById("relacion-tema2")
+        .value.trim();
+
+    const tipo = document.getElementById("relacion-tipo")
+        .value.trim();
+
+    const explicacion = document.getElementById("relacion-explicacion")
+        .value.trim();
+
+    if (!tema1 || !tema2 || !tipo) {
+        alert("Completa los dos conceptos y el tipo de relación.");
+        return;
+    }
+
+    try {
+        crearRelacion(tema1,tema2,tipo,explicacion);
+
+        document.getElementById("relacion-tema1").value = "";
+        document.getElementById("relacion-tema2").value = "";
+        document.getElementById("relacion-tipo").value = "";
+        document.getElementById("relacion-explicacion").value = "";
+
+        pintarRelaciones();
+        actualizarTodo();
+
+        alert("Relación guardada correctamente.");
+    } catch(error) {
+        alert(error.message || "No se pudo guardar la relación.");
+    }
+});
+
+document.getElementById("buscar-relacion")
+.addEventListener("input",pintarRelaciones);
+
+document.getElementById("lista-relaciones")
+.addEventListener("click",event => {
+    const boton = event.target.closest("[data-delete-relation]");
+    if (!boton) return;
+
+    eliminarRelacion(boton.dataset.deleteRelation);
+    pintarRelaciones();
+    actualizarTodo();
 });
 
 // PERSONALIDAD
 function pintarPersonalidad() {
     const personalidad = obtenerPersonalidad();
     const identidad = document.getElementById("identidad");
+
     identidad.innerHTML = `
-        <h2>${escaparHTML(personalidad.nombre)}</h2>
+        <h2>ROX</h2>
         <p class="muted">Esencia</p>
-        ${personalidad.esencia.map(item => `<span class="tag">${escaparHTML(item)}</span>`).join("")}
+        ${personalidad.esencia.map(item =>
+            `<span class="tag">${escaparHTML(item)}</span>`
+        ).join("")}
         <p class="muted">Valores fundamentales</p>
-        ${personalidad.valores.map(item => `<span class="tag">${escaparHTML(item)}</span>`).join("")}
-        <p class="muted">Estilo: ${escaparHTML(personalidad.estilo)}</p>
-        <p class="muted">Última actualización: ${mostrarFecha(personalidad.ultimaActualizacion)}</p>
+        ${personalidad.valores.map(item =>
+            `<span class="tag">${escaparHTML(item)}</span>`
+        ).join("")}
+        <p class="muted">
+            Estilo: ${escaparHTML(personalidad.estilo)}
+        </p>
+        <p class="muted">
+            Última actualización:
+            ${mostrarFecha(personalidad.ultimaActualizacion)}
+        </p>
     `;
+
     const cambios = consultarEvolucion();
     const lista = document.getElementById("lista-evolucion");
+
     if (!cambios.length) {
-        lista.innerHTML = '<div class="list-empty">Todavía no hay cambios registrados.</div>';
+        lista.innerHTML =
+            '<div class="list-empty">Todavía no hay cambios registrados.</div>';
         return;
     }
+
     lista.innerHTML = cambios.slice().reverse().map(item => `
         <div class="item">
             <strong>${escaparHTML(item.cambio)}</strong>
-            <p class="muted">Motivo: ${escaparHTML(item.motivo)}</p>
+            <p class="muted">
+                Motivo: ${escaparHTML(item.motivo)}
+            </p>
             <small>${mostrarFecha(item.fecha)}</small>
         </div>
     `).join("");
 }
-document.getElementById("guardar-evolucion").addEventListener("click",() => {
-    const cambio = document.getElementById("cambio-personalidad").value.trim();
-    const motivo = document.getElementById("motivo-personalidad").value.trim() || "Experiencia";
+
+document.getElementById("guardar-evolucion")
+.addEventListener("click",() => {
+    const cambio = document.getElementById("cambio-personalidad")
+        .value.trim();
+
+    const motivo = document.getElementById("motivo-personalidad")
+        .value.trim() || "Experiencia";
+
     if (!cambio) return;
+
     evolucionarPersonalidad(cambio,motivo);
+
     document.getElementById("cambio-personalidad").value = "";
     document.getElementById("motivo-personalidad").value = "";
+
     pintarPersonalidad();
     actualizarTodo();
 });
@@ -504,22 +843,28 @@ document.getElementById("guardar-evolucion").addEventListener("click",() => {
 function agregarMensaje(texto,tipo) {
     const mensajes = document.getElementById("messages");
     const mensaje = document.createElement("div");
+
     mensaje.className = "message " + tipo;
     mensaje.textContent = texto;
+
     mensajes.appendChild(mensaje);
     mensajes.scrollTop = mensajes.scrollHeight;
 }
-document.getElementById("chat-form").addEventListener("submit",async event => {
+
+document.getElementById("chat-form")
+.addEventListener("submit",async event => {
     event.preventDefault();
+
     const entrada = document.getElementById("chat-input");
     const texto = entrada.value.trim();
+
     if (!texto) return;
+
     agregarMensaje(texto,"user");
     guardarRecuerdo(texto,"Conversación");
     entrada.value = "";
 
     const contexto = NOVA_CEREBRO.construirContexto(texto);
-    console.log("Contexto preparado por NOVA:",contexto);
 
     try {
         const respuesta = await fetch("/api/chat",{
@@ -527,15 +872,29 @@ document.getElementById("chat-form").addEventListener("submit",async event => {
             headers:{"Content-Type":"application/json"},
             body:JSON.stringify({mensaje:texto,contexto})
         });
+
         const datos = await respuesta.json();
+
         if (!respuesta.ok) {
-            agregarMensaje(datos.error || "El modelo de IA todavía no está conectado.","nova");
+            agregarMensaje(
+                datos.error || "No he podido procesar el mensaje.",
+                "nova"
+            );
             return;
         }
-        agregarMensaje(datos.respuesta || "No he podido generar una respuesta.","nova");
+
+        agregarMensaje(
+            datos.respuesta || "No he podido generar una respuesta.",
+            "nova"
+        );
+
     } catch(error) {
-        agregarMensaje("No puedo contactar con el servidor de NOVA.","nova");
+        agregarMensaje(
+            "No puedo contactar con el servidor de ROX.",
+            "nova"
+        );
     }
+
     actualizarTodo();
 });
 
@@ -544,17 +903,26 @@ function actualizarTodo() {
     const recuerdos = obtenerRecuerdos();
     const conocimientos = obtenerConocimientos();
     const personalidad = obtenerPersonalidad();
-    document.getElementById("total-recuerdos").textContent = recuerdos.length;
-    document.getElementById("total-conocimientos").textContent = conocimientos.length;
-    document.getElementById("total-evoluciones").textContent = personalidad.evolucion.length;
+
+    document.getElementById("total-recuerdos").textContent =
+        recuerdos.length;
+
+    document.getElementById("total-conocimientos").textContent =
+        conocimientos.length;
+
+    document.getElementById("total-evoluciones").textContent =
+        personalidad.evolucion.length;
+
     pintarRecuerdos();
     pintarConocimientos();
     pintarPersonalidad();
     pintarAprendizaje();
+    pintarRelaciones();
 }
 
 // INICIALIZACIÓN
 actualizarTodo();
 </script>
+
 </body>
 </html>
