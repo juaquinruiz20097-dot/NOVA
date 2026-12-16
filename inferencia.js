@@ -1,6 +1,6 @@
 
 const ROX_INFERENCIA = {
-    version: "1.0.0",
+    version: "2.0.0",
 
     normalizar(texto) {
         return String(texto || "")
@@ -20,9 +20,8 @@ const ROX_INFERENCIA = {
             .filter(p => p.length > 3);
 
         const inferencias = [];
-        const visitados = new Set();
 
-        // Buscar relaciones relacionadas con la consulta
+        // Buscar relaciones que coincidan con la consulta
         const iniciales = relaciones.filter(relacion => {
             const contenido = this.normalizar(
                 relacion.tema1 + " " +
@@ -34,26 +33,30 @@ const ROX_INFERENCIA = {
             return palabras.some(p => contenido.includes(p));
         });
 
-        // Explorar relaciones conectadas
-        function explorar(relacionActual, profundidad, cadena) {
-            if (profundidad > 4) return;
+        // Explorar cadenas de relaciones conectadas
+        function explorar(relacionActual, cadena, visitados) {
+            if (cadena.length >= 4) return;
 
-            const clave = relacionActual.id;
+            if (visitados.has(relacionActual.id)) return;
 
-            if (visitados.has(clave)) return;
-            visitados.add(clave);
+            const nuevaCadena = [
+                ...cadena,
+                {
+                    tema1: relacionActual.tema1,
+                    relacion: relacionActual.relacion,
+                    tema2: relacionActual.tema2
+                }
+            ];
 
-            cadena.push({
-                tema1: relacionActual.tema1,
-                relacion: relacionActual.relacion,
-                tema2: relacionActual.tema2
-            });
+            const nuevosVisitados = new Set(visitados);
+            nuevosVisitados.add(relacionActual.id);
 
-            if (cadena.length > 1) {
+            if (nuevaCadena.length >= 2) {
                 inferencias.push({
                     tipo: "cadena_de_relaciones",
-                    pasos: [...cadena],
-                    profundidad: cadena.length
+                    pasos: nuevaCadena,
+                    profundidad: nuevaCadena.length,
+                    conclusion: ROX_INFERENCIA.construirConclusion(nuevaCadena)
                 });
             }
 
@@ -62,28 +65,41 @@ const ROX_INFERENCIA = {
             );
 
             const siguientes = relaciones.filter(item =>
-                !visitados.has(item.id) &&
+                !nuevosVisitados.has(item.id) &&
                 ROX_INFERENCIA.normalizar(item.tema1) === destino
             );
 
             siguientes.forEach(siguiente => {
-                explorar(siguiente, profundidad + 1, cadena);
+                explorar(siguiente, nuevaCadena, nuevosVisitados);
             });
-
-            cadena.pop();
         }
 
         iniciales.forEach(relacion => {
-            explorar(relacion, 1, []);
+            explorar(relacion, [], new Set());
         });
 
-        // Localizar conocimientos relacionados con las inferencias
+        // Evitar cadenas duplicadas
+        const unicas = [];
+        const claves = new Set();
+
+        inferencias.forEach(inferencia => {
+            const clave = inferencia.pasos.map(paso =>
+                this.normalizar(paso.tema1 + paso.relacion + paso.tema2)
+            ).join("|");
+
+            if (!claves.has(clave)) {
+                claves.add(clave);
+                unicas.push(inferencia);
+            }
+        });
+
+        // Buscar conocimientos relacionados
         const conocimientosRelacionados = conocimientos.filter(item => {
             const contenido = this.normalizar(
                 item.tema + " " + item.conocimiento
             );
 
-            return inferencias.some(inferencia =>
+            return unicas.some(inferencia =>
                 inferencia.pasos.some(paso =>
                     contenido.includes(this.normalizar(paso.tema1)) ||
                     contenido.includes(this.normalizar(paso.tema2))
@@ -96,14 +112,32 @@ const ROX_INFERENCIA = {
             version: this.version,
             mensaje,
             relacionesIniciales: iniciales.length,
-            inferencias,
+            inferencias: unicas,
             conocimientosRelacionados,
-            totalInferencias: inferencias.length,
-            estado: inferencias.length > 0
+            conclusiones: unicas.map(item => item.conclusion),
+            totalInferencias: unicas.length,
+            estado: unicas.length > 0
                 ? "inferencias_encontradas"
                 : "informacion_insuficiente",
             fecha: new Date().toISOString()
         };
+    },
+
+    construirConclusion(pasos) {
+        if (!pasos.length) return "";
+
+        let conclusion = pasos[0].tema1;
+
+        pasos.forEach((paso, indice) => {
+            if (indice === 0) {
+                conclusion += " " + paso.relacion + " " + paso.tema2;
+            } else {
+                conclusion += ", que " +
+                    paso.relacion + " " + paso.tema2;
+            }
+        });
+
+        return conclusion + ".";
     }
 };
 
