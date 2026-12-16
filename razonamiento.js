@@ -1,6 +1,6 @@
 
 const ROX_RAZONAMIENTO = {
-    version: "1.0.0",
+    version: "2.0.0",
 
     normalizar(texto) {
         return String(texto || "")
@@ -19,12 +19,27 @@ const ROX_RAZONAMIENTO = {
         const contexto = ROX_CEREBRO.construirContexto(mensaje);
 
         const conocimientos = contexto.conocimientos || [];
-        const relaciones = contexto.relaciones || [];
+
+        // Obtener relaciones directamente de la memoria
+        const todasLasRelaciones = obtenerRelaciones();
+
+        // Separar relaciones según su estado
+        const relacionesVerificadas = todasLasRelaciones.filter(
+            relacion =>
+                relacion.origen !== "inferencia" ||
+                relacion.verificada === true
+        );
+
+        const relacionesPendientes = todasLasRelaciones.filter(
+            relacion =>
+                relacion.origen === "inferencia" &&
+                relacion.verificada !== true
+        );
 
         const conclusiones = [];
 
-        // COMBINAR CONOCIMIENTOS Y RELACIONES
-        relaciones.forEach(relacion => {
+        // ANALIZAR SOLAMENTE RELACIONES VERIFICADAS
+        relacionesVerificadas.forEach(relacion => {
             const contenidoRelacion = this.normalizar(
                 relacion.tema1 + " " +
                 relacion.tema2 + " " +
@@ -54,6 +69,8 @@ const ROX_RAZONAMIENTO = {
                     tema2: relacion.tema2,
                     relacion: relacion.relacion,
                     explicacion: relacion.explicacion,
+                    origen: relacion.origen || "aprendida",
+                    verificada: true,
                     conocimientosRelacionados:
                         conocimientoRelacionado.map(item => ({
                             tema: item.tema,
@@ -63,16 +80,35 @@ const ROX_RAZONAMIENTO = {
             }
         });
 
+        // DETECTAR RELACIONES PENDIENTES
+        const pendientesRelacionados = relacionesPendientes.filter(
+            relacion => {
+                const contenido = this.normalizar(
+                    relacion.tema1 + " " +
+                    relacion.tema2 + " " +
+                    relacion.explicacion
+                );
+
+                return palabras.some(palabra =>
+                    contenido.includes(palabra)
+                );
+            }
+        );
+
         return {
             nombre: "ROX",
             version: this.version,
             mensaje,
             conocimientosAnalizados: conocimientos.length,
-            relacionesAnalizadas: relaciones.length,
+            relacionesAnalizadas: relacionesVerificadas.length,
+            relacionesPendientes: pendientesRelacionados.length,
             conclusiones,
+            pendientes: pendientesRelacionados,
             estado: conclusiones.length > 0
                 ? "conclusiones_encontradas"
-                : "informacion_insuficiente",
+                : pendientesRelacionados.length > 0
+                    ? "solo_inferencias_pendientes"
+                    : "informacion_insuficiente",
             fecha: new Date().toISOString()
         };
     }
