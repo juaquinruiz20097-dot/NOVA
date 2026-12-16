@@ -870,38 +870,64 @@ document.getElementById("chat-form")
     guardarRecuerdo(texto,"Conversación");
     entrada.value = "";
 
-    const contexto = ROX_CEREBRO.construirContexto(texto);
 
-    // MOTOR DE RAZONAMIENTO
-    const razonamiento = consultarRazonamiento(texto);
+const contexto = ROX_CEREBRO.construirContexto(texto);
 
-    // INCORPORAR CONCLUSIONES AL CONTEXTO
-    if (razonamiento.conclusiones.length > 0) {
-        contexto.relaciones = razonamiento.conclusiones;
+// MOTOR DE RAZONAMIENTO
+const razonamiento = consultarRazonamiento(texto);
 
-        const conocimientosExtra = razonamiento.conclusiones
-            .flatMap(conclusion => conclusion.conocimientosRelacionados || []);
+// INCORPORAR CONCLUSIONES AL CONTEXTO
+if (razonamiento.conclusiones.length > 0) {
+    contexto.relaciones = razonamiento.conclusiones;
 
-        const clavesExistentes = new Set(
-            contexto.conocimientos.map(item =>
-                (item.tema + "|" + item.conocimiento).toLowerCase()
-            )
+    const conocimientosExtra = razonamiento.conclusiones
+        .flatMap(conclusion =>
+            conclusion.conocimientosRelacionados || []
         );
 
-        conocimientosExtra.forEach(item => {
-            const clave = (item.tema + "|" + item.conocimiento).toLowerCase();
+    const clavesExistentes = new Set(
+        contexto.conocimientos.map(item =>
+            (item.tema + "|" + item.conocimiento).toLowerCase()
+        )
+    );
 
-            if (!clavesExistentes.has(clave)) {
-                contexto.conocimientos.push(item);
-                clavesExistentes.add(clave);
-            }
-        });
-    }
-    // MOTOR DE INFERENCIA
-    const inferencia = consultarInferencia(texto);
+    conocimientosExtra.forEach(item => {
+        const clave = (
+            item.tema + "|" + item.conocimiento
+        ).toLowerCase();
+
+        if (!clavesExistentes.has(clave)) {
+            contexto.conocimientos.push(item);
+            clavesExistentes.add(clave);
+        }
+    });
+}
+
+// MOTOR DE INFERENCIA
+const inferencia = consultarInferencia(texto);
+
+// EVALUACIÓN DE CONFIANZA
+const evaluacionesConfianza =
+    evaluarTodasLasConfianzas(inferencia.inferencias);
+
+// DETECCIÓN DE CONTRADICCIONES
+const analisisContradicciones =
+    detectarContradicciones();
+
 // APRENDIZAJE INFERENCIAL DE ROX
 const resultadoAprendizajeInferencial =
     aprenderPorInferencia(inferencia.inferencias);
+
+// INCORPORAR RESULTADOS AL CONTEXTO
+contexto.confianza = evaluacionesConfianza;
+
+contexto.contradicciones = {
+    total: analisisContradicciones.totalContradicciones,
+    estado: analisisContradicciones.estado
+};
+
+contexto.inferencias = inferencia.inferencias;
+
    
   
     // INCORPORAR INFERENCIAS AL CONTEXTO
