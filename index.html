@@ -864,7 +864,7 @@ document.getElementById("chat-form")
     guardarRecuerdo(texto,"Conversación");
     entrada.value = "";
 
-    const contexto = NOVA_CEREBRO.construirContexto(texto);
+    const contexto = ROX_CEREBRO.construirContexto(texto);
 
     try {
         const respuesta = await fetch("/api/chat",{
