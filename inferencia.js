@@ -1,6 +1,6 @@
 
 const ROX_INFERENCIA = {
-    version: "2.0.0",
+    version: "3.0.0",
 
     normalizar(texto) {
         return String(texto || "")
@@ -11,8 +11,17 @@ const ROX_INFERENCIA = {
     },
 
     inferir(mensaje) {
-        const relaciones = obtenerRelaciones();
+        const todasLasRelaciones = obtenerRelaciones();
         const conocimientos = obtenerConocimientos();
+
+        // Solo utilizar relaciones originales o inferencias verificadas
+        const relaciones = todasLasRelaciones.filter(relacion =>
+            relacion.origen !== "inferencia" ||
+            relacion.verificada === true
+        );
+
+        const relacionesDescartadas =
+            todasLasRelaciones.length - relaciones.length;
 
         const consulta = this.normalizar(mensaje);
         const palabras = consulta
@@ -56,7 +65,8 @@ const ROX_INFERENCIA = {
                     tipo: "cadena_de_relaciones",
                     pasos: nuevaCadena,
                     profundidad: nuevaCadena.length,
-                    conclusion: ROX_INFERENCIA.construirConclusion(nuevaCadena)
+                    conclusion:
+                        ROX_INFERENCIA.construirConclusion(nuevaCadena)
                 });
             }
 
@@ -84,7 +94,9 @@ const ROX_INFERENCIA = {
 
         inferencias.forEach(inferencia => {
             const clave = inferencia.pasos.map(paso =>
-                this.normalizar(paso.tema1 + paso.relacion + paso.tema2)
+                this.normalizar(
+                    paso.tema1 + paso.relacion + paso.tema2
+                )
             ).join("|");
 
             if (!claves.has(clave)) {
@@ -111,14 +123,22 @@ const ROX_INFERENCIA = {
             nombre: "ROX",
             version: this.version,
             mensaje,
+
+            relacionesTotales: todasLasRelaciones.length,
+            relacionesAnalizadas: relaciones.length,
+            relacionesDescartadas,
+
             relacionesIniciales: iniciales.length,
             inferencias: unicas,
             conocimientosRelacionados,
+
             conclusiones: unicas.map(item => item.conclusion),
             totalInferencias: unicas.length,
+
             estado: unicas.length > 0
                 ? "inferencias_encontradas"
                 : "informacion_insuficiente",
+
             fecha: new Date().toISOString()
         };
     },
@@ -130,7 +150,8 @@ const ROX_INFERENCIA = {
 
         pasos.forEach((paso, indice) => {
             if (indice === 0) {
-                conclusion += " " + paso.relacion + " " + paso.tema2;
+                conclusion += " " +
+                    paso.relacion + " " + paso.tema2;
             } else {
                 conclusion += ", que " +
                     paso.relacion + " " + paso.tema2;
