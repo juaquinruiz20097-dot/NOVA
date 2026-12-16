@@ -2,7 +2,7 @@
 const CLAVE_PERSONALIDAD = "nova_personalidad";
 
 const PERSONALIDAD_INICIAL = {
-    nombre: "NOVA",
+    nombre: "ROX",
     esencia: [
         "Creativa",
         "Curiosa",
@@ -29,13 +29,19 @@ function obtenerPersonalidad() {
             localStorage.getItem(CLAVE_PERSONALIDAD)
         );
 
-        return guardada || PERSONALIDAD_INICIAL;
+        if (guardada) {
+            guardada.nombre = "ROX";
+            return guardada;
+        }
+
+        return PERSONALIDAD_INICIAL;
     } catch {
         return PERSONALIDAD_INICIAL;
     }
 }
 
 function guardarPersonalidad(personalidad) {
+    personalidad.nombre = "ROX";
     personalidad.ultimaActualizacion = new Date().toISOString();
 
     localStorage.setItem(
