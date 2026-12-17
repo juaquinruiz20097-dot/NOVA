@@ -11,7 +11,7 @@ app.use(express.static(__dirname));
 app.get("/api/estado", (req, res) => {
     res.json({
         nombre: "ROX",
-        version: "6.0.0",
+        version: "6.1.0",
         estado: "servidor_activo",
         cerebro: "preparado",
         relaciones: "activas",
@@ -47,10 +47,11 @@ function procesarContexto(contexto, mensaje) {
         ? datos.confianza
         : [];
 
-    const contradicciones = datos.contradicciones &&
+    const contradicciones =
+        datos.contradicciones &&
         typeof datos.contradicciones === "object"
-        ? datos.contradicciones
-        : { total: 0, estado: "sin_datos" };
+            ? datos.contradicciones
+            : { total: 0, estado: "sin_datos" };
 
     return {
         conocimientos,
@@ -68,7 +69,7 @@ function procesarContexto(contexto, mensaje) {
 }
 
 // CONSTRUIR RESPUESTA CON CONOCIMIENTOS
-function responderConocimientos(conocimientos) {
+function responderConConocimientos(conocimientos) {
     return conocimientos.slice(0, 3).map(item =>
         `Tema: ${item.tema}\n${item.conocimiento}`
     ).join("\n\n");
@@ -77,6 +78,10 @@ function responderConocimientos(conocimientos) {
 // CONSTRUIR RESPUESTA CON RELACIONES
 function responderConRelaciones(relaciones) {
     return relaciones.slice(0, 5).map(item => {
+        if (!item.tema1 || !item.tema2 || !item.relacion) {
+            return "";
+        }
+
         let texto =
             `${item.tema1} ${item.relacion} ${item.tema2}`;
 
@@ -85,15 +90,41 @@ function responderConRelaciones(relaciones) {
         }
 
         return texto;
-    }).join("\n\n");
+    }).filter(Boolean).join("\n\n");
 }
 
 // CONSTRUIR RESPUESTA CON INFERENCIAS
 function responderConInferencias(inferencias, confianza) {
-   
+    if (!Array.isArray(inferencias)) return "";
+
+    return inferencias.slice(0, 3).map(item => {
+        const evaluacion = confianza.find(
+            dato => dato.conclusion === item.conclusion
+        );
+
+        let texto = `Conclusión: ${item.conclusion}`;
+
+        if (evaluacion && evaluacion.confianza) {
+            texto +=
+                `\nConfianza orientativa: ${evaluacion.confianza.puntuacion}/100`;
+
+            texto +=
+                `\nNivel: ${evaluacion.confianza.nivel}`;
+        }
+
+        texto +=
+            "\nEsta conclusión es una inferencia de ROX y puede necesitar verificación.";
+
+        return texto;
+    }).join("\n\n");
+}
+
 // CONSTRUIR RESPUESTA SOBRE CONTRADICCIONES
 function responderConContradicciones(contradicciones) {
-    if (!contradicciones || !contradicciones.analisisPregunta) {
+    if (
+        !contradicciones ||
+        !contradicciones.analisisPregunta
+    ) {
         return "";
     }
 
@@ -104,19 +135,29 @@ function responderConContradicciones(contradicciones) {
     }
 
     if (analisis.totalCoincidencias > 0) {
+        const resultados = Array.isArray(analisis.resultados)
+            ? analisis.resultados
+            : [];
+
+        const afirmaciones = resultados
+            .map(item => item.conocimiento)
+            .filter(Boolean)
+            .map(item =>
+                `Tema: ${item.tema}\n${item.conocimiento}`
+            );
+
         return [
             "ANÁLISIS DE CONTRADICCIONES:",
             analisis.mensaje,
             `He encontrado ${analisis.totalCoincidencias} conocimientos que apuntan en sentido contrario a la afirmación consultada.`,
-            "Los conocimientos almacenados indican que la impresión offset utiliza planchas de impresión.",
-            "Por tanto, la afirmación de que funciona sin planchas no coincide con la información almacenada por ROX.",
-            "Esta comparación es orientativa y debe revisarse antes de considerarla una contradicción confirmada."
-        ].join("\n");
+            afirmaciones.join("\n\n"),
+            "La información almacenada por ROX no coincide con la afirmación consultada.",
+            "Este resultado es orientativo y necesita revisión; no constituye una contradicción confirmada."
+        ].filter(Boolean).join("\n\n");
     }
 
     return "ANÁLISIS DE CONTRADICCIONES:\n" + analisis.mensaje;
 }
-
 
 // GENERADOR LOCAL DE RESPUESTAS
 function generarRespuestaLocal(mensaje, contexto) {
@@ -127,49 +168,74 @@ function generarRespuestaLocal(mensaje, contexto) {
         return "¡Hola! Soy ROX. Estoy preparada para consultar mis conocimientos, relacionar conceptos y evaluar mis conclusiones.";
     }
 
-    const tieneConocimientos = datos.conocimientos.length > 0;
-    const tieneRelaciones = datos.relaciones.length > 0;
-    const tieneInferencias = datos.inferencias.length > 0;
+    let respuesta =
+        "He analizado tu mensaje utilizando mis sistemas internos:\n\n";
 
-    if (
-        tieneConocimientos ||
-        tieneRelaciones ||
-        tieneInferencias
-    ) {
-        let respuesta =
-            "He analizado tu mensaje utilizando mis sistemas internos:\n\n";
+    let hayInformacion = false;
 
-        if (tieneConocimientos) {
-            respuesta +=
-                "CONOCIMIENTOS:\n" +
-                responderConocimientos(datos.conocimientos) +
-                "\n\n";
-        }
+    // CONOCIMIENTOS
+    if (datos.conocimientos.length > 0) {
+        respuesta +=
+            "CONOCIMIENTOS:\n" +
+            responderConConocimientos(datos.conocimientos) +
+            "\n\n";
 
-        if (tieneRelaciones) {
+        hayInformacion = true;
+    }
+
+    // RELACIONES
+    if (datos.relaciones.length > 0) {
+        const textoRelaciones =
+            responderConRelaciones(datos.relaciones);
+
+        if (textoRelaciones) {
             respuesta +=
                 "RELACIONES:\n" +
-                responderConRelaciones(datos.relaciones) +
+                textoRelaciones +
                 "\n\n";
-        }
 
-        if (tieneInferencias) {
+            hayInformacion = true;
+        }
+    }
+
+    // INFERENCIAS
+    if (datos.inferencias.length > 0) {
+        const textoInferencias =
+            responderConInferencias(
+                datos.inferencias,
+                datos.confianza
+            );
+
+        if (textoInferencias) {
             respuesta +=
                 "INFERENCIAS:\n" +
-                responderConInferencias(
-                    datos.inferencias,
-                    datos.confianza
-                ) +
+                textoInferencias +
                 "\n\n";
-        }
 
-        if (datos.contradicciones.total > 0) {
-            respuesta +=
-                "ADVERTENCIA: He detectado " +
-                datos.contradicciones.total +
-                " posibles contradicciones que necesitan revisión.\n\n";
+            hayInformacion = true;
         }
+    }
 
+    // CONTRADICCIONES DE CONOCIMIENTOS
+    if (datos.contradicciones.total > 0) {
+        respuesta +=
+            "ADVERTENCIA: He detectado " +
+            datos.contradicciones.total +
+            " posibles contradicciones que necesitan revisión.\n\n";
+
+        hayInformacion = true;
+    }
+
+    // ANÁLISIS DE LA PREGUNTA
+    const textoContradicciones =
+        responderConContradicciones(datos.contradicciones);
+
+    if (textoContradicciones) {
+        respuesta += textoContradicciones + "\n\n";
+        hayInformacion = true;
+    }
+
+    if (hayInformacion) {
         respuesta +=
             "Fuente: información almacenada y razonamiento interno de ROX.";
 
@@ -187,7 +253,7 @@ function generarRespuestaLocal(mensaje, contexto) {
 app.post("/api/chat", (req, res) => {
     try {
         const mensaje = req.body.mensaje;
-        const contexto = req.body.contexto;
+        const contexto = req.body.contexto || {};
 
         if (!mensaje || typeof mensaje !== "string") {
             return res.status(400).json({
@@ -204,7 +270,7 @@ app.post("/api/chat", (req, res) => {
 
         res.json({
             nombre: "ROX",
-            version: "6.0.0",
+            version: "6.1.0",
             respuesta,
 
             conocimientosConsultados:
@@ -222,6 +288,11 @@ app.post("/api/chat", (req, res) => {
             contradiccionesDetectadas:
                 datos.contradicciones.total,
 
+            contradiccionesPregunta:
+                datos.contradicciones.analisisPregunta
+                    ? datos.contradicciones.analisisPregunta.totalCoincidencias
+                    : 0,
+
             modo: "procesamiento_local_con_razonamiento"
         });
 
@@ -236,5 +307,5 @@ app.post("/api/chat", (req, res) => {
 
 // INICIAR SERVIDOR
 app.listen(PORT, () => {
-    console.log(`ROX 6.0.0 funcionando en el puerto ${PORT}`);
+    console.log(`ROX 6.1.0 funcionando en el puerto ${PORT}`);
 });
