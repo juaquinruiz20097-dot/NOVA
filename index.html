@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -440,12 +441,12 @@ textarea.field { min-height:95px;resize:vertical; }
 <script src="relaciones.js"></script>
 <script src="razonamiento.js"></script>
 <script src="inferencia.js"></script>
-<script src="aprendizaje_inferencial.js"></script>   
+<script src="aprendizaje_inferencial.js"></script>
 <script src="verificacion.js"></script>
 <script src="explicabilidad.js"></script>
 <script src="confianza.js"></script>
 <script src="contradicciones.js"></script>
-    
+
 <script>
 // NAVEGACIÓN
 const titulos = {
@@ -673,7 +674,7 @@ document.getElementById("ensenar-nova")
         .value.trim() || "Usuario";
 
     if (!tema || !informacion) {
-        alert("Escribe un tema y la información que quieres enseñar.");
+        alert("Escribe un tema y la información que quieres enseñarle.");
         return;
     }
 
@@ -870,74 +871,68 @@ document.getElementById("chat-form")
     guardarRecuerdo(texto,"Conversación");
     entrada.value = "";
 
+    const contexto = ROX_CEREBRO.construirContexto(texto);
 
-const contexto = ROX_CEREBRO.construirContexto(texto);
+    // MOTOR DE RAZONAMIENTO
+    const razonamiento = consultarRazonamiento(texto);
 
-// MOTOR DE RAZONAMIENTO
-const razonamiento = consultarRazonamiento(texto);
+    // INCORPORAR CONCLUSIONES AL CONTEXTO
+    if (razonamiento.conclusiones.length > 0) {
+        contexto.relaciones = razonamiento.conclusiones;
 
-// INCORPORAR CONCLUSIONES AL CONTEXTO
-if (razonamiento.conclusiones.length > 0) {
-    contexto.relaciones = razonamiento.conclusiones;
+        const conocimientosExtra = razonamiento.conclusiones
+            .flatMap(conclusion =>
+                conclusion.conocimientosRelacionados || []
+            );
 
-    const conocimientosExtra = razonamiento.conclusiones
-        .flatMap(conclusion =>
-            conclusion.conocimientosRelacionados || []
+        const clavesExistentes = new Set(
+            contexto.conocimientos.map(item =>
+                (item.tema + "|" + item.conocimiento).toLowerCase()
+            )
         );
 
-    const clavesExistentes = new Set(
-        contexto.conocimientos.map(item =>
-            (item.tema + "|" + item.conocimiento).toLowerCase()
-        )
-    );
+        conocimientosExtra.forEach(item => {
+            const clave = (
+                item.tema + "|" + item.conocimiento
+            ).toLowerCase();
 
-    conocimientosExtra.forEach(item => {
-        const clave = (
-            item.tema + "|" + item.conocimiento
-        ).toLowerCase();
+            if (!clavesExistentes.has(clave)) {
+                contexto.conocimientos.push(item);
+                clavesExistentes.add(clave);
+            }
+        });
+    }
 
-        if (!clavesExistentes.has(clave)) {
-            contexto.conocimientos.push(item);
-            clavesExistentes.add(clave);
-        }
-    });
-}
+    // MOTOR DE INFERENCIA
+    const inferencia = consultarInferencia(texto);
 
-// MOTOR DE INFERENCIA
-const inferencia = consultarInferencia(texto);
+    // EVALUACIÓN DE CONFIANZA
+    const evaluacionesConfianza =
+        evaluarTodasLasConfianzas(inferencia.inferencias);
 
-// EVALUACIÓN DE CONFIANZA
-const evaluacionesConfianza =
-    evaluarTodasLasConfianzas(inferencia.inferencias);
+    // DETECCIÓN DE CONTRADICCIONES
+    const analisisContradicciones =
+        detectarContradicciones();
 
-// DETECCIÓN DE CONTRADICCIONES
-const analisisContradicciones =
-   
-// DETECCIÓN DE CONTRADICCIONES
-const analisisContradicciones =
-    detectarContradicciones();
+    // ANÁLISIS DE CONTRADICCIONES EN LA PREGUNTA
+    const contradiccionesPregunta =
+        analizarContradiccionPregunta(texto);
 
-// ANÁLISIS DE CONTRADICCIONES EN LA PREGUNTA
-const contradiccionesPregunta =
-    analizarContradiccionPregunta(texto);
+    // APRENDIZAJE INFERENCIAL DE ROX
+    const resultadoAprendizajeInferencial =
+        aprenderPorInferencia(inferencia.inferencias);
 
-// APRENDIZAJE INFERENCIAL DE ROX
-const resultadoAprendizajeInferencial =
-    aprenderPorInferencia(inferencia.inferencias);
+    // INCORPORAR RESULTADOS AL CONTEXTO
+    contexto.confianza = evaluacionesConfianza;
 
-// INCORPORAR RESULTADOS AL CONTEXTO
-contexto.confianza = evaluacionesConfianza;
+    contexto.contradicciones = {
+        total: analisisContradicciones.totalContradicciones,
+        estado: analisisContradicciones.estado,
+        analisisPregunta: contradiccionesPregunta
+    };
 
-contexto.contradicciones = {
-    total: analisisContradicciones.totalContradicciones,
-    estado: analisisContradicciones.estado,
-    analisisPregunta: contradiccionesPregunta
-};
+    contexto.inferencias = inferencia.inferencias;
 
-contexto.inferencias = inferencia.inferencias;
-
-   
-  
     // INCORPORAR INFERENCIAS AL CONTEXTO
     if (inferencia.inferencias.length > 0) {
 
@@ -988,7 +983,6 @@ contexto.inferencias = inferencia.inferencias;
 
         contexto.relaciones = Array.from(relacionesUnicas.values());
     }
-
 
     try {
         const respuesta = await fetch("/api/chat",{
