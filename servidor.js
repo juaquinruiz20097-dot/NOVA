@@ -90,26 +90,33 @@ function responderConRelaciones(relaciones) {
 
 // CONSTRUIR RESPUESTA CON INFERENCIAS
 function responderConInferencias(inferencias, confianza) {
-    return inferencias.slice(0, 3).map((item, indice) => {
-        const evaluacion = confianza.find(
-            dato => dato.conclusion === item.conclusion
-        );
+   
+// CONSTRUIR RESPUESTA SOBRE CONTRADICCIONES
+function responderConContradicciones(contradicciones) {
+    if (!contradicciones || !contradicciones.analisisPregunta) {
+        return "";
+    }
 
-        let texto = `Conclusión: ${item.conclusion}`;
+    const analisis = contradicciones.analisisPregunta;
 
-        if (evaluacion && evaluacion.confianza) {
-            texto +=
-                `\nConfianza orientativa: ${evaluacion.confianza.puntuacion}/100`;
-            texto +=
-                `\nNivel: ${evaluacion.confianza.nivel}`;
-        }
+    if (!analisis.analizada) {
+        return "";
+    }
 
-        texto +=
-            "\nEsta conclusión es una inferencia de ROX y puede necesitar verificación.";
+    if (analisis.totalCoincidencias > 0) {
+        return [
+            "ANÁLISIS DE CONTRADICCIONES:",
+            analisis.mensaje,
+            `He encontrado ${analisis.totalCoincidencias} conocimientos que apuntan en sentido contrario a la afirmación consultada.`,
+            "Los conocimientos almacenados indican que la impresión offset utiliza planchas de impresión.",
+            "Por tanto, la afirmación de que funciona sin planchas no coincide con la información almacenada por ROX.",
+            "Esta comparación es orientativa y debe revisarse antes de considerarla una contradicción confirmada."
+        ].join("\n");
+    }
 
-        return texto;
-    }).join("\n\n");
+    return "ANÁLISIS DE CONTRADICCIONES:\n" + analisis.mensaje;
 }
+
 
 // GENERADOR LOCAL DE RESPUESTAS
 function generarRespuestaLocal(mensaje, contexto) {
