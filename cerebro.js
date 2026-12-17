@@ -1,6 +1,6 @@
 
 const ROX_CEREBRO = {
-    version: "5.0.0",
+    version: "5.0.1",
     nombre: "ROX",
 
     normalizar(texto) {
@@ -36,30 +36,48 @@ const ROX_CEREBRO = {
 
         if (/^(hola|buenas|hey|buenos dias|buenas tardes|buenas noches)\b/.test(texto)) {
             intencion = "saludo";
-        } else if (/\b(quien|que|como|cuando|donde|por que|cuanto)\b/.test(texto)) {
+
+        } else if (
+            texto.includes("?") ||
+            /\b(quien|que|como|cuando|donde|por que|cuanto|funciona|es|son|puede|tiene)\b/.test(texto)
+        ) {
             intencion = "pregunta";
+
         } else if (/\b(ayuda|ayudame|necesito|puedes|podrias)\b/.test(texto)) {
             intencion = "solicitud";
+
         } else if (/\b(recuerdas|recuerdo|memoria|antes)\b/.test(texto)) {
             intencion = "memoria";
+
         } else if (/\b(conocimiento|aprende|estudiar|explicame)\b/.test(texto)) {
             intencion = "aprendizaje";
         }
 
         if (/\b(quien)\b/.test(texto)) {
             tipoPregunta = "persona";
+
         } else if (/\b(que|cual)\b/.test(texto)) {
             tipoPregunta = "definicion";
+
         } else if (/\b(como)\b/.test(texto)) {
             tipoPregunta = "procedimiento";
+
         } else if (/\b(cuando)\b/.test(texto)) {
             tipoPregunta = "tiempo";
+
         } else if (/\b(donde)\b/.test(texto)) {
             tipoPregunta = "lugar";
+
         } else if (/\b(por que)\b/.test(texto)) {
             tipoPregunta = "causa";
+
         } else if (/\b(cuanto)\b/.test(texto)) {
             tipoPregunta = "cantidad";
+
+        } else if (
+            /\b(funciona|es|son|puede|tiene|utiliza|usa|necesita)\b/.test(texto)
+        ) {
+            tipoPregunta = "confirmacion";
         }
 
         const negacion =
