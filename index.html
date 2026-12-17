@@ -912,7 +912,14 @@ const evaluacionesConfianza =
 
 // DETECCIÓN DE CONTRADICCIONES
 const analisisContradicciones =
+   
+// DETECCIÓN DE CONTRADICCIONES
+const analisisContradicciones =
     detectarContradicciones();
+
+// ANÁLISIS DE CONTRADICCIONES EN LA PREGUNTA
+const contradiccionesPregunta =
+    analizarContradiccionPregunta(texto);
 
 // APRENDIZAJE INFERENCIAL DE ROX
 const resultadoAprendizajeInferencial =
@@ -923,7 +930,8 @@ contexto.confianza = evaluacionesConfianza;
 
 contexto.contradicciones = {
     total: analisisContradicciones.totalContradicciones,
-    estado: analisisContradicciones.estado
+    estado: analisisContradicciones.estado,
+    analisisPregunta: contradiccionesPregunta
 };
 
 contexto.inferencias = inferencia.inferencias;
