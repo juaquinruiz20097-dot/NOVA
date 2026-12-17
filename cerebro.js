@@ -1,6 +1,6 @@
 
 const ROX_CEREBRO = {
-    version: "5.0.1",
+    version: "5.1.0",
     nombre: "ROX",
 
     normalizar(texto) {
@@ -107,6 +107,44 @@ const ROX_CEREBRO = {
         return palabras.slice(0, 5).join(" ");
     },
 
+    identificarConceptosSecundarios(analisis) {
+        const palabras = analisis.palabrasClave || [];
+
+        return palabras.slice(1, 5);
+    },
+
+    calcularRelevancia(contenido, palabrasClave) {
+        const texto = this.normalizar(contenido);
+
+        let puntuacion = 0;
+
+        palabrasClave.forEach(palabra => {
+            if (texto.includes(palabra)) {
+                puntuacion += palabra.length >= 7 ? 2 : 1;
+            }
+        });
+
+        return puntuacion;
+    },
+
+    seleccionarRelevantes(elementos, palabrasClave, obtenerTexto, limite = 5) {
+        return elementos
+            .map(item => ({
+                item,
+                puntuacion: this.calcularRelevancia(
+                    obtenerTexto(item),
+                    palabrasClave
+                )
+            }))
+            .filter(resultado => resultado.puntuacion > 0)
+            .sort((a, b) => b.puntuacion - a.puntuacion)
+            .slice(0, limite)
+            .map(resultado => ({
+                ...resultado.item,
+                relevancia: resultado.puntuacion
+            }));
+    },
+
     buscarContexto(mensaje) {
         const analisis = this.analizarMensaje(mensaje);
 
@@ -115,32 +153,43 @@ const ROX_CEREBRO = {
         const recuerdos = obtenerRecuerdos();
         const conocimientos = obtenerConocimientos();
 
-        const recuerdosRelacionados = recuerdos.filter(item => {
-            const contenido = this.normalizar(
-                item.recuerdo || ""
-            );
+        // SELECCIONAR LOS 5 RECUERDOS MÁS RELEVANTES
+        const recuerdosRelacionados = this.seleccionarRelevantes(
+            recuerdos,
+            palabras,
+            item => item.recuerdo || "",
+            5
+        );
 
-            return palabras.some(palabra =>
-                contenido.includes(palabra)
-            );
-        });
-
-        const conocimientosRelacionados = conocimientos.filter(item => {
-            const contenido = this.normalizar(
+        // SELECCIONAR LOS 5 CONOCIMIENTOS MÁS RELEVANTES
+        const conocimientosRelacionados = this.seleccionarRelevantes(
+            conocimientos,
+            palabras,
+            item =>
                 (item.tema || "") + " " +
-                (item.conocimiento || "")
-            );
+                (item.conocimiento || ""),
+            5
+        );
 
-            return palabras.some(palabra =>
-                contenido.includes(palabra)
-            );
-        });
+        // BUSCAR RELACIONES
+        const todasLasRelaciones = buscarRelaciones(mensaje) || [];
 
-        const relacionesRelacionadas = buscarRelaciones(mensaje);
+        const relacionesRelacionadas = this.seleccionarRelevantes(
+            todasLasRelaciones,
+            palabras,
+            item =>
+                (item.tema1 || "") + " " +
+                (item.tema2 || "") + " " +
+                (item.relacion || "") + " " +
+                (item.explicacion || ""),
+            5
+        );
 
         return {
             analisis,
             tema: this.identificarTema(analisis),
+            conceptosSecundarios:
+                this.identificarConceptosSecundarios(analisis),
             recuerdos: recuerdosRelacionados,
             conocimientos: conocimientosRelacionados,
             relaciones: relacionesRelacionadas
@@ -161,13 +210,18 @@ const ROX_CEREBRO = {
             mensaje,
             intencion: contexto.analisis.intencion,
             personalidad,
+
             tema: contexto.tema,
+            conceptosSecundarios: contexto.conceptosSecundarios,
+
             tipoPregunta: contexto.analisis.tipoPregunta,
             negacion: contexto.analisis.negacion,
             palabrasClave: contexto.analisis.palabrasClave,
+
             recuerdos: contexto.recuerdos,
             conocimientos: contexto.conocimientos,
             relaciones: contexto.relaciones,
+
             analisis: contexto.analisis
         };
     }
@@ -181,14 +235,16 @@ function consultarCerebro() {
         funciones: [
             "Análisis de mensajes",
             "Reconocimiento de intenciones",
-            "Identificación del tema",
+            "Identificación del tema principal",
+            "Identificación de conceptos secundarios",
             "Clasificación de preguntas",
             "Detección de negaciones",
             "Extracción de palabras clave",
-            "Búsqueda de recuerdos",
-            "Consulta de conocimientos",
+            "Puntuación de relevancia",
+            "Selección de recuerdos relevantes",
+            "Selección de conocimientos relevantes",
+            "Selección de relaciones relevantes",
             "Consulta de personalidad",
-            "Relación entre conceptos",
             "Construcción de contexto"
         ]
     };
